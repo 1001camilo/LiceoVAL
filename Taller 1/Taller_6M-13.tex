@@ -1,0 +1,546 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- PAQUETES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2cm, bottom=2.2cm, left=2cm, right=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% --- FUENTE SISTEMA ---
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- COLORES INSTITUCIONALES (LICEO V.A.L.) ---
+\definecolor{valblue}{RGB}{0,112,192}
+\definecolor{valdark}{RGB}{30,30,30}
+\definecolor{valgray}{RGB}{245,247,250}
+\definecolor{solcolor}{RGB}{0,90,160}
+
+% --- FONDO INSTITUCIONAL ---
+\IfFileExists{../../FondoVAL.pdf}{
+	\AddToShipoutPictureBG{
+		\AtPageLowerLeft{
+			\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{../../FondoVAL.pdf}
+		}
+	}
+}{}
+
+% --- CONFIGURACIÓN DE PÁGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \color{gray} LICEO V.A.L. -- DEPARTAMENTO DE MATEMÁTICAS}
+\fancyhead[R]{\footnotesize \color{gray} MATEMÁTICAS 6º -- BANCO TAU 13 (06M--13)}
+\fancyfoot[C]{\footnotesize \color{gray} Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ===================================================================
+% INTERRUPTOR DINÁMICO DE RESPUESTAS:
+% \newif\ifshowanswers
+% \showanswerstrue -> Muestra soluciones completas en cajas docentes.
+% \showanswersfalse -> Oculta totalmente las respuestas SIN dejar espacios en blanco.
+% ===================================================================
+\newif\ifshowanswers
+\showanswerstrue % Cambiar a \showanswerstrue para compilar el solucionario
+
+% CORRECCIÓN DE MACRO: En LaTeX2e \newcommand ya permite argumentos largos por defecto.
+% Se incluye el \ifshowanswers dentro de la definición para evitar errores de escaneo.
+\newcommand{\solucion}[1]{%
+	\ifshowanswers
+	\par\vspace{0.12cm}%
+	\begin{tcolorbox}[
+		colback=blue!4!white,
+		colframe=valblue!80!black,
+		arc=1mm, boxrule=0.6pt,
+		left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+		title={\footnotesize\textbf{\textcolor{white}{Solución:}}}
+		]
+		\color{solcolor}\footnotesize #1
+	\end{tcolorbox}%
+	\par\vspace{0.12cm}%
+	\fi
+}
+
+\begin{document}
+	
+	\begin{center}
+		{\Large \textbf{\color{valblue} LICEO V.A.L. (Vida, Amor, Luz)}}\\[0.1cm]
+		{\large \textbf{DEPARTAMENTO DE MATEMÁTICAS -- GRADO 6º}}\\[0.1cm]
+		{\Large \textbf{BANCO GENERAL DE PREPARACIÓN Y REPASO: INTRODUCCIÓN AL ÁLGEBRA}}\\[0.1cm]
+		{\small \textbf{Código: 06M--13} \quad | \quad \textbf{Unidad 13 (CENGAGE Capítulo 4)} \quad | \quad
+			\ifshowanswers \textcolor{valblue}{\textbf{[SOLUCIONARIO DOCENTE COMPLETO]}} \else \textbf{[BANCO DE EJERCICIOS PARA ESTUDIANTES]} \fi}
+	\end{center}
+	
+	\vspace{0.2cm}
+	\noindent \textbf{Nombre del Estudiante:} \underline{\hspace{7.5cm}} \hfill \textbf{Fecha:} \underline{\hspace{2.5cm}} \hfill \textbf{Curso:} \underline{\hspace{1.5cm}}
+	\vspace{0.25cm}
+	
+	\begin{tcolorbox}[colback=valgray, colframe=valdark, arc=1.2mm, boxrule=0.7pt]
+		\small \textbf{Guía del Docente y Estudiante:} Este documento es un banco riguroso y masivo de ejercicios correspondientes al \textbf{TAU 13 (06M--13)}. No está diseñado para ser resuelto en su totalidad en una sola sesión, sino como un catálogo modular donde el profesor puede seleccionar y asignar problemas por bloques temáticos según las necesidades de profundización o evaluación de cada estudiante.
+	\end{tcolorbox}
+	\vspace{0.25cm}
+	
+	% ===================================================================
+	% BLOQUE I
+	% ===================================================================
+	\section*{\color{valblue} Bloque I: Estructura del Álgebra, Propiedades y Vocabulario}
+	\small \textit{Reconoce el uso de variables, constantes, propiedades de las operaciones (conmutativa, asociativa, neutros e inversos) y la distinción fundamental entre términos y factores.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.35cm]
+		\item Enuncia con precisión la diferencia matemática entre una \textbf{variable} y una \textbf{constante}. En la expresión algebraica $8x - 15$, identifica claramente cuál es la variable y cuáles son las constantes.
+		\solucion{
+			Una \textbf{variable} es una letra o símbolo que representa una cantidad numérica desconocida o que puede variar. Una \textbf{constante} es un valor numérico fijo que no cambia.\\
+			En $8x - 15$: La variable es $x$. Las constantes son $8$ (coeficiente fijo) y $-15$ (término constante independiente).
+		}
+		
+		\item Escribe utilizando variables algebraicas ($a$, $b$, $c$) cada una de las siguientes propiedades fundamentales estudiadas en el TAU 13:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item Propiedad conmutativa de la suma.
+				\item Propiedad asociativa de la multiplicación.
+				\item Propiedad de la identidad aditiva (neutro suma).
+				\item Propiedad de la multiplicación por cero.
+				\item Propiedad del neutro multiplicativo (identidad mult.).
+				\item Propiedad de la división de un número entre sí mismo.
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $a + b = b + a$ \quad b) $(ab)c = a(bc)$ \quad c) $a + 0 = a$ \quad d) $a \cdot 0 = 0$ \quad e) $a \cdot 1 = a$ \quad f) $\dfrac{a}{a} = 1$ (con $a \neq 0$).
+		}
+		
+		\item Determina si la letra o número indicado actúa como un \textbf{término} o como un \textbf{factor} en cada caso:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+				\item La variable $y$ en: $y + 14$.
+				\item La variable $y$ en: $14y$.
+				\item El número $5$ en: $5(a - 2)$.
+				\item El número $5$ en: $5 + (a - 2)$.
+				\item La expresión $(x + 3)$ en: $4(x + 3)$.
+				\item La expresión $(x + 3)$ en: $4 + (x + 3)$.
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) \textbf{Término} (forma parte de una suma).\\
+			b) \textbf{Factor} (está multiplicando a 14).\\
+			c) \textbf{Factor} (multiplica al paréntesis).\\
+			d) \textbf{Término} (se suma con el paréntesis).\\
+			e) \textbf{Factor} (es un multiplicando).\\
+			f) \textbf{Término} (es un sumando).
+		}
+		
+		\item Explica por qué el álgebra moderna evita el uso del símbolo tradicional $\times$ para la multiplicación y menciona tres formas alternativas válidas en que se denota el producto entre la variable $x$ y el número $7$.
+		\solucion{
+			Se evita el símbolo $\times$ porque puede confundirse visualmente con la letra variable $x$.\\
+			Tres formas alternativas válidas: $7x$ (yuxtaposición), $7 \cdot x$ (punto centrado), y $7(x)$ ó $(7)(x)$ (paréntesis).
+		}
+		
+		\item Identifica cuál propiedad justifica cada paso de la siguiente igualdad: $$3(4y) = (3 \cdot 4)y = 12y$$
+		\solucion{
+			Paso 1: $3(4y) = (3 \cdot 4)y$ se justifica por la \textbf{Propiedad Asociativa de la Multiplicación}.\\
+			Paso 2: $(3 \cdot 4)y = 12y$ se justifica por la \textbf{Multiplicación aritmética directa} de las constantes.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE II
+	% ===================================================================
+	\section*{\color{valblue} Bloque II: Análisis de Términos, Coeficientes y Términos Semejantes}
+	\small \textit{Descompone expresiones algebraicas en sus términos individuales, determina coeficientes explícitos, implícitos y fraccionarios, e identifica familias de términos semejantes.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.35cm]
+		\item Para cada una de las siguientes expresiones algebraicas, indica el número total de términos y escribe la lista explícita de cada término separándolos por comas:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $4x^3 - 7x^2 + 5x - 9$
+				\item $-12a^2b + 18ab^2$
+				\item $\dfrac{3}{4}m^5 - 2m^3 + m - \dfrac{1}{6}$
+				\item $25xyz$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) 4 términos: $4x^3, \; -7x^2, \; 5x, \; -9$.\\
+			b) 2 términos: $-12a^2b, \; 18ab^2$.\\
+			c) 4 términos: $\dfrac{3}{4}m^5, \; -2m^3, \; m, \; -\dfrac{1}{6}$.\\
+			d) 1 término (monomio): $25xyz$.
+		}
+		
+		\item Determina el \textbf{coeficiente numérico} de cada uno de los siguientes términos individuales (presta especial atención a los signos negativos, denominadores y coeficientes implícitos):
+		\begin{multicols}{4}
+			\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+				\item $9x^2$
+				\item $-14ab$
+				\item $w$
+				\item $-z$
+				\item $\dfrac{x}{5}$
+				\item $-\dfrac{3y}{7}$
+				\item $-0,85m^3$
+				\item $42$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $9$ \quad b) $-14$ \quad c) $1$ (coeficiente implícito) \quad d) $-1$ (coeficiente implícito negativo) \quad e) $\dfrac{1}{5}$ (ya que $\frac{x}{5} = \frac{1}{5}x$) \quad f) $-\dfrac{3}{7}$ \quad g) $-0,85$ \quad h) $42$ (término constante).
+		}
+		
+		\item Completa la siguiente tabla analítica de expresiones algebraicas:
+		\begin{center}
+			\renewcommand{\arraystretch}{1.25}
+			\begin{tabular}{|m{4.2cm}|c|m{4.2cm}|m{4.2cm}|}
+				\hline
+				\rowcolor{valblue!15}
+				\textbf{Expresión Algebraica} & \textbf{Nº Términos} & \textbf{Lista de Términos} & \textbf{Coeficientes Numéricos} \\
+				\hline
+				$6x^2 - 5x + 11$ & \ifshowanswers \textbf{3} \fi & \ifshowanswers $6x^2, \; -5x, \; 11$ \fi & \ifshowanswers $6, \; -5, \; 11$ \fi \\
+				\hline
+				$-a^3 + 7a^2b - ab + 8$ & \ifshowanswers \textbf{4} \fi & \ifshowanswers $-a^3, \; 7a^2b, \; -ab, \; 8$ \fi & \ifshowanswers $-1, \; 7, \; -1, \; 8$ \fi \\
+				\hline
+				$\dfrac{y}{8} - \dfrac{2}{3}z - 15$ & \ifshowanswers \textbf{3} \fi & \ifshowanswers $\dfrac{y}{8}, \; -\dfrac{2}{3}z, \; -15$ \fi & \ifshowanswers $\dfrac{1}{8}, \; -\dfrac{2}{3}, \; -15$ \fi \\
+				\hline
+				$-19p^4q^2$ & \ifshowanswers \textbf{1} \fi & \ifshowanswers $-19p^4q^2$ \fi & \ifshowanswers $-19$ \fi \\
+				\hline
+			\end{tabular}
+		\end{center}
+		\solucion{
+			Ver datos completados en negrita dentro de la tabla del solucionario. Recordar que los signos negativos siempre forman parte integral del término y de su coeficiente.
+		}
+		
+		\item Clasifica cada una de las siguientes parejas de términos como \textbf{Términos Semejantes} o \textbf{Términos NO Semejantes}. Justifica tu respuesta analizando las variables y sus exponentes:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $5x$ y $12x$
+				\item $4x^2$ y $4x^3$
+				\item $-7a^2b$ y $9a^2b$
+				\item $3xy^2$ y $8x^2y$
+				\item $\dfrac{1}{2}m$ y $-6m$
+				\item $8p$ y $8q$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) \textbf{Semejantes}: misma variable $x$ con exponente 1.\\
+			b) \textbf{NO Semejantes}: misma variable pero exponentes distintos ($2 \neq 3$).\\
+			c) \textbf{Semejantes}: idéntica parte literal $a^2b$.\\
+			d) \textbf{NO Semejantes}: los exponentes están invertidos en las variables.\\
+			e) \textbf{Semejantes}: misma variable $m^1$, sin importar que un coeficiente sea fracción.\\
+			f) \textbf{NO Semejantes}: variables distintas ($p \neq q$).
+		}
+		
+		\item En el siguiente polinomio, identifica y agrupa todos los grupos de términos semejantes existentes: $$8x^2 - 5x + 12 - 3x^2 + 9x - 4 + 7y - 2y$$
+		\solucion{
+			Familia de $x^2$: $8x^2$ y $-3x^2$.\\
+			Familia de $x$: $-5x$ y $9x$.\\
+			Familia de $y$: $7y$ y $-2y$.\\
+			Familia de constantes: $12$ y $-4$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE III
+	% ===================================================================
+	\section*{\color{valblue} Bloque III: Traducción Bidireccional (Lenguaje Verbal $\longleftrightarrow$ Álgebra)}
+	\small \textit{Traduce descripciones verbales y problemas de la vida real a expresiones matemáticas, identificando palabras clave de adición, sustracción, multiplicación y división.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.35cm]
+		\item Traduce con rigor algebraico cada enunciado verbal a una expresión matemática utilizando la variable indicada:
+		% CORRECCIÓN DE \hbox: Se usó \hfill para empujar la línea de forma limpia al borde
+		\begin{enumerate}[label=\alph*), itemsep=0.18cm]
+			\item La sexta parte de la resta de dos números distintos $a$ y $b$: \hfill \underline{\hspace{2.5cm}}
+			\item Si a una jarra que ya contiene $1$ litro de agua se le agregan $x$ litros adicionales, ¿cuántos litros de agua tiene la jarra en total?: \hfill \underline{\hspace{2.5cm}}
+			\item El triple de un número $x$ disminuido en $14$ unidades: \hfill \underline{\hspace{2.5cm}}
+			\item El doble de la suma entre un número $n$ y $7$: \hfill \underline{\hspace{2.5cm}}
+			\item La suma de los cuadrados de dos números $x$ y $y$: \hfill \underline{\hspace{2.5cm}}
+			\item El cuadrado de la suma de dos números $x$ y $y$: \hfill \underline{\hspace{2.5cm}}
+			\item El cociente entre el cubo de un número $m$ y el cuádruple de otro número $p$: \hfill \underline{\hspace{2.5cm}}
+			\item Un almacén tiene $c$ camisas y vende 38 camisas en una mañana. ¿Cuántas camisas quedan?: \hfill \underline{\hspace{2.5cm}}
+			\item Ocho veces la cantidad de dinero $d$ aumentada en $\$25.000$: \hfill \underline{\hspace{2.5cm}}
+			\item La diferencia entre el triple de un número $k$ y su mitad: \hfill \underline{\hspace{2.5cm}}
+		\end{enumerate}
+		\solucion{
+			a) $\dfrac{a - b}{6}$ \qquad b) $1 + x$ \qquad c) $3x - 14$ \qquad d) $2(n + 7)$ \qquad e) $x^2 + y^2$ \\
+			f) $(x + y)^2$ \qquad g) $\dfrac{m^3}{4p}$ \qquad h) $c - 38$ \qquad i) $8d + 25000$ \qquad j) $3k - \dfrac{k}{2}$
+		}
+		
+		\item \textbf{¡Cuidado con el orden de la resta y división!} Traduce prestando atención a la dirección de la operación:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $12$ menos que el número $w$.
+				\item $12$ disminuido en el número $w$.
+				\item La razón de $p$ a $q$.
+				\item La cantidad $T$ dividida entre $9$.
+				\item El número $50$ restado de $3x$.
+				\item Restar $3x$ de $50$.
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $w - 12$ \quad b) $12 - w$ \quad c) $\dfrac{p}{q}$ \quad d) $\dfrac{T}{9}$ \quad e) $3x - 50$ \quad f) $50 - 3x$.
+		}
+		
+		\item Escribe en palabras (lenguaje natural y cotidiano) una frase que corresponda a cada una de las siguientes expresiones algebraicas:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $2x + 9$
+				\item $5(y - 4)$
+				\item $\dfrac{a + b}{2}$
+				\item $\dfrac{m}{3} - 8$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) El doble de un número aumentado en nueve (o nueve más que el doble de un número).\\
+			b) Cinco veces la diferencia entre un número y cuatro.\\
+			c) La semisuma de dos números (o la mitad de la suma de dos números).\\
+			d) La tercera parte de un número disminuida en ocho.
+		}
+		
+		\item Traduce los siguientes problemas aplicados del TAU 13 planteando únicamente la expresión algebraica:
+		\begin{enumerate}[label=\alph*), itemsep=0.18cm]
+			\item \textbf{Costo de transporte:} Un servicio de taxi cobra una tarifa base fija de $\$4.500$ más $\$1.200$ por cada kilómetro $k$ recorrido. Escribe la expresión para el costo total del viaje.
+			\item \textbf{Ahorros compartidos:} Tres hermanos se reparten en partes iguales una herencia de $D$ dólares, pero a cada uno se le descuentan $\$500$ de comisión bancaria. Escribe la expresión del dinero neto que recibe cada hermano.
+			\item \textbf{Edades relativas:} Si la edad actual de Camilo es $e$ años, escribe una expresión para: (i) Su edad hace 7 años, (ii) Su edad dentro de 15 años, (iii) El triple de la edad que tendrá dentro de 4 años.
+		\end{enumerate}
+		\solucion{
+			a) $\text{Costo} = 4500 + 1200k$.\\
+			b) $\text{Parte neta} = \dfrac{D}{3} - 500$ \quad ó \quad $\dfrac{D - 1500}{3}$.\\
+			c) (i) $e - 7$; \quad (ii) $e + 15$; \quad (iii) $3(e + 4)$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE IV
+	% ===================================================================
+	\section*{\color{valblue} Bloque IV: Valor Numérico de Expresiones con Números Enteros}
+	\small \textit{Evalúa expresiones algebraicas sustituyendo variables por números enteros (positivos y negativos) respetando estrictamente la jerarquía de las operaciones y la ley de los signos.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.35cm]
+		\item Evalúa la expresión $P(x) = 3x^2 - 5x + 4$ para los siguientes valores enteros:
+		\begin{multicols}{3}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item Para $x = 2$
+				\item Para $x = -3$
+				\item Para $x = 0$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $P(2) = 3(2)^2 - 5(2) + 4 = 3(4) - 10 + 4 = 12 - 10 + 4 = \mathbf{6}$.\\
+			b) $P(-3) = 3(-3)^2 - 5(-3) + 4 = 3(9) + 15 + 4 = 27 + 15 + 4 = \mathbf{46}$.\\
+			c) $P(0) = 3(0)^2 - 5(0) + 4 = 0 - 0 + 4 = \mathbf{4}$.
+		}
+		
+		\item Dadas las variables $a = -2$, $b = 5$ y $c = -4$, calcula el valor numérico exacto de:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.2cm]
+				\item $2a - 3b + c$
+				\item $a^2 - b^2$
+				\item $-4ab(c + 2)$
+				\item $\dfrac{b - a}{c + 3}$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $2(-2) - 3(5) + (-4) = -4 - 15 - 4 = \mathbf{-23}$.\\
+			b) $(-2)^2 - (5)^2 = 4 - 25 = \mathbf{-21}$.\\
+			c) $-4(-2)(5)[(-4) + 2] = (40)(-2) = \mathbf{-80}$.\\
+			d) $\dfrac{5 - (-2)}{-4 + 3} = \dfrac{5 + 2}{-1} = \dfrac{7}{-1} = \mathbf{-7}$.
+		}
+		
+		\item Evalúa la expresión con paréntesis anidados $Q(x, y) = -2x(3x - 2y) - 5y$ para $x = -1$ y $y = -2$.
+		\solucion{
+			Sustituimos paso a paso:\\
+			$Q(-1, -2) = -2(-1)[3(-1) - 2(-2)] - 5(-2)$\\
+			$= 2[-3 + 4] + 10 = 2[1] + 10 = 2 + 10 = \mathbf{12}$.
+		}
+		
+		\item Un objeto se lanza hacia arriba con una velocidad inicial de $30\text{ m/s}$. Su altura $h$ en metros después de $t$ segundos está dada por la expresión algebraica: $$h(t) = 30t - 5t^2$$ Calcula la altura alcanzada por el objeto para los instantes: a) $t = 1\text{ s}$, \quad b) $t = 3\text{ s}$, \quad c) $t = 6\text{ s}$. ¿Qué significado físico tiene el resultado para $t = 6\text{ s}$?
+		\solucion{
+			a) $h(1) = 30(1) - 5(1)^2 = 30 - 5 = \mathbf{25\text{ metros}}$.\\
+			b) $h(3) = 30(3) - 5(3)^2 = 90 - 5(9) = 90 - 45 = \mathbf{45\text{ metros}}$ (altura máxima).\\
+			c) $h(6) = 30(6) - 5(6)^2 = 180 - 5(36) = 180 - 180 = \mathbf{0\text{ metros}}$.\\
+			\textbf{Significado físico:} A los $6\text{ segundos}$ el objeto ha regresado completamente al suelo.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE V
+	% ===================================================================
+	\section*{\color{valblue} Bloque V: Multiplicación de Monomios, Propiedad Distributiva y Reducción}
+	\small \textit{Aplica las propiedades asociativa y distributiva multiplicando factores que se encuentran antes, después o en ambos extremos del paréntesis, y reduce términos semejantes.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.35cm]
+		\item Simplifica cada producto aplicando las propiedades asociativa y conmutativa de la multiplicación:
+		\begin{multicols}{3}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $6(7x)$
+				\item $14a(5)$
+				\item $-8(4m)$
+				\item $-5y(-9)$
+				\item $36\left(\dfrac{5}{6}x\right)$
+				\item $-24\left(\dfrac{3}{8}w\right)$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $(6 \cdot 7)x = \mathbf{42x}$. \quad b) $(14 \cdot 5)a = \mathbf{70a}$. \quad c) $(-8 \cdot 4)m = \mathbf{-32m}$.\\
+			d) $(-5 \cdot -9)y = \mathbf{45y}$. \quad e) $\left(\dfrac{36 \cdot 5}{6}\right)x = (6 \cdot 5)x = \mathbf{30x}$. \quad f) $-\left(\dfrac{24 \cdot 3}{8}\right)w = -(3 \cdot 3)w = \mathbf{-9w}$.
+		}
+		
+		\item Aplica la propiedad distributiva para eliminar los paréntesis y simplifica:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $4(3x + 7)$
+				\item $-5(2a - 9)$
+				\item $-(6y - 11)$
+				\item $-3(-4m - 5n + 2)$
+				\item $(8x - 12)\dfrac{1}{4}$
+				\item $(15a + 25b)\left(-\dfrac{1}{5}\right)$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $4(3x) + 4(7) = \mathbf{12x + 28}$.\\
+			b) $-5(2a) - 5(-9) = \mathbf{-10a + 45}$.\\
+			c) $-1(6y) - 1(-11) = \mathbf{-6y + 11}$.\\
+			d) $-3(-4m) - 3(-5n) - 3(2) = \mathbf{12m + 15n - 6}$.\\
+			e) $\dfrac{8x}{4} - \dfrac{12}{4} = \mathbf{2x - 3}$.\\
+			f) $-\dfrac{15a}{5} - \dfrac{25b}{5} = \mathbf{-3a - 5b}$.
+		}
+		
+		\item \textbf{Especial TAU 13 (Factores antes y después del paréntesis):} En las siguientes expresiones del tipo $k(\text{expresión})c$, multiplica primero los factores externos o distribuye ordenadamente para simplificar por completo:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+				\item $3(2x - 5)2$
+				\item $4(3y + 1)(-2)$
+				\item $-2(4a - 3b + 2)5$
+				\item $7(5m - 2)3$
+				\item $-3(-2w + 6)(-4)$
+				\item $6\left(\dfrac{1}{3}x - 2\right)5$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) Multiplicamos factores externos: $3 \cdot 2 = 6 \implies 6(2x - 5) = \mathbf{12x - 30}$.\\
+			b) Factores externos: $4 \cdot (-2) = -8 \implies -8(3y + 1) = \mathbf{-24y - 8}$.\\
+			c) Factores externos: $-2 \cdot 5 = -10 \implies -10(4a - 3b + 2) = \mathbf{-40a + 30b - 20}$.\\
+			d) Factores externos: $7 \cdot 3 = 21 \implies 21(5m - 2) = \mathbf{105m - 42}$.\\
+			e) Factores externos: $-3 \cdot (-4) = 12 \implies 12(-2w + 6) = \mathbf{-24w + 72}$.\\
+			f) Factores externos: $6 \cdot 5 = 30 \implies 30\left(\dfrac{1}{3}x - 2\right) = \mathbf{10x - 60}$.
+		}
+		
+		\item Simplifica combinando la propiedad distributiva con la reducción de términos semejantes:
+		\begin{multicols}{2}
+			\begin{enumerate}[label=\alph*), itemsep=0.18cm]
+				\item $5(x - 4)3 + 2(3x + 7)$
+				\item $4(2a - 3) - 3(5a - 2)$
+				\item $2(y + 6)4 - 3(2y - 5)2$
+				\item $-3(4m - 1) + 2(m + 5) - 6m$
+			\end{enumerate}
+		\end{multicols}
+		\solucion{
+			a) $15(x - 4) + (6x + 14) = 15x - 60 + 6x + 14 = (15x + 6x) + (-60 + 14) = \mathbf{21x - 46}$.\\
+			b) $8a - 12 - 15a + 6 = (8a - 15a) + (-12 + 6) = \mathbf{-7a - 6}$.\\
+			c) $8(y + 6) - 6(2y - 5) = 8y + 48 - 12y + 30 = \mathbf{-4y + 78}$.\\
+			d) $-12m + 3 + 2m + 10 - 6m = (-12m + 2m - 6m) + (3 + 10) = \mathbf{-16m + 13}$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE VI
+	% ===================================================================
+	\section*{\color{valblue} Bloque VI: Modelación Geométrica y Perímetros con Diagramas TikZ}
+	\small \textit{El perímetro de un polígono es la suma algebraica de las longitudes de todos sus lados. Deduce la expresión simplificada y evalúa numéricamente.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Rectángulo Clásico:} Observa el siguiente rectángulo cuyas dimensiones están expresadas algebraicamente:
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9, >=stealth]
+				\draw[ultra thick, valblue, fill=valblue!8] (0,0) rectangle (6,2.8);
+				\node[below, font=\normalsize\bfseries] at (3,0) {Base $= 4x + 3$};
+				\node[above, font=\normalsize\bfseries] at (3,2.8) {$4x + 3$};
+				\node[right, font=\normalsize\bfseries] at (6,1.4) {Altura $= 2x - 1$};
+				\node[left, font=\normalsize\bfseries] at (0,1.4) {$2x - 1$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Escribe la expresión matemática sin simplificar para el perímetro $P$.
+			\item Simplifica completamente la expresión reduciendo términos semejantes.
+			\item Si $x = 5\text{ cm}$, calcula el perímetro numérico total del rectángulo.
+		\end{enumerate}
+		\solucion{
+			a) $P = 2(4x + 3) + 2(2x - 1)$ \quad ó \quad $(4x + 3) + (2x - 1) + (4x + 3) + (2x - 1)$.\\
+			b) $P = 8x + 6 + 4x - 2 = \mathbf{12x + 4}$.\\
+			c) Para $x = 5\text{ cm}$: $P(5) = 12(5) + 4 = 60 + 4 = \mathbf{64\text{ cm}}$.
+		}
+		
+		\item \textbf{Triángulo Escaleno:} Las medidas de los lados de un terreno triangular están dadas por $L_1 = 3a + 5$, $L_2 = 2a - 3$ y $L_3 = 4a + 1$ metros.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.9, >=stealth]
+				\draw[ultra thick, valdark, fill=valgray] (0,0) -- (6,0) -- (2.5,3.2) -- cycle;
+				\node[below, font=\small\bfseries] at (3,-0.1) {$L_1 = 3a + 5$};
+				\node[left, font=\small\bfseries] at (1.1,1.7) {$L_2 = 2a - 3$};
+				\node[right, font=\small\bfseries] at (4.4,1.7) {$L_3 = 4a + 1$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Halla la expresión algebraica simplificada para el perímetro total $P(a)$.
+			\item Si el valor de $a$ es de $8\text{ metros}$, determina la longitud de cerca necesaria para rodear todo el terreno.
+		\end{enumerate}
+		\solucion{
+			a) $P(a) = (3a + 5) + (2a - 3) + (4a + 1) = (3a + 2a + 4a) + (5 - 3 + 1) = \mathbf{9a + 3}\text{ metros}$.\\
+			b) Para $a = 8\text{ m}$: $P(8) = 9(8) + 3 = 72 + 3 = \mathbf{75\text{ metros de cerca}}$.
+		}
+		
+		% CORRECCIÓN DE \hbox: Agregado de comandos para la correcta separación de sílabas (\-)
+		\item \textbf{La Cruz Roja (Problema Clásico del Libro CENGAGE, Pág. 211):} En 1891, Clara Barton fundó la Cruz Roja. Su símbolo es una cruz formada por 12 segmentos de igual longitud $x$, como se ilustra a continuación:
+		\begin{center}
+			\begin{tikzpicture}[scale=0.75]
+				% Cruz de 12 lados
+				\draw[ultra thick, red!85!black, fill=red!20] (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (2,1) -- (2,0) -- (1,0) -- (1,1) -- (0,1) -- (0,2) -- (1,2) -- cycle;
+				\node[above, font=\small\bfseries] at (1.5,3) {$x$};
+				\node[right, font=\small\bfseries] at (2,2.5) {$x$};
+				\node[above, font=\small\bfseries] at (2.5,2) {$x$};
+				\node[right, font=\small\bfseries] at (3,1.5) {$x$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item ¿Cuántos lados forman el contorno ex\-te\-rior de la cruz? Escribe la expresión al\-ge\-brai\-ca sim\-pli\-fi\-ca\-da para su perímetro total en términos de $x$.
+			\item Si cada lado mide $x = 3,5\text{ cm}$, ¿cuál es el perímetro de la insignia?
+		\end{enumerate}
+		\solucion{
+			a) La cruz está delimitada por 12 lados iguales de longitud $x$. La expresión simplificada de su perímetro es: $\mathbf{P = 12x}$.\\
+			b) Para $x = 3,5\text{ cm}$: $P = 12(3,5) = \mathbf{42\text{ cm}}$.
+		}
+		
+		\item \textbf{Polígono Irregular Compuesto:} Un arquitecto diseña el plano de una habitación con forma de ``L'' con las cotas indicadas en la figura:
+		\begin{center}
+			\begin{tikzpicture}[scale=0.85]
+				\draw[ultra thick, valblue, fill=blue!5] (0,0) -- (7,0) -- (7,2.5) -- (4,2.5) -- (4,5) -- (0,5) -- cycle;
+				\node[below, font=\small\bfseries] at (3.5,0) {$3x + 4$};
+				\node[right, font=\small\bfseries] at (7,1.25) {$x + 1$};
+				\node[above, font=\small\bfseries] at (5.5,2.5) {$x + 2$};
+				\node[right, font=\small\bfseries] at (4,3.75) {$2x$};
+				\node[above, font=\small\bfseries] at (2,5) {$2x + 2$};
+				\node[left, font=\small\bfseries] at (0,2.5) {$3x + 1$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Escribe la expresión algebraica reducida para el perímetro total del contorno de la habitación.
+			\item Si $x = 4\text{ metros}$, calcula el perímetro numérico total del espacio.
+		\end{enumerate}
+		\solucion{
+			a) Sumamos los 6 lados del contorno:\\
+			$P = (3x + 4) + (x + 1) + (x + 2) + (2x) + (2x + 2) + (3x + 1)$\\
+			$P = (3 + 1 + 1 + 2 + 2 + 3)x + (4 + 1 + 2 + 0 + 2 + 1) = \mathbf{12x + 10}$.\\
+			b) Para $x = 4\text{ m}$: $P(4) = 12(4) + 10 = 48 + 10 = \mathbf{58\text{ metros}}$.
+		}
+	\end{enumerate}
+	
+	\vfill
+	\begin{center}
+		\textit{\color{valdark!70} ``El lenguaje del álgebra nos permite expresar patrones infinitos con brevedad y precisión.'' -- Liceo V.A.L.}
+	\end{center}
+	
+\end{document}

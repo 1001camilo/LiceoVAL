@@ -11,7 +11,7 @@
 \usepackage{hyperref}
 \usepackage{float}
 \usepackage{comment}
-
+\usepackage{graphicx}
 % --- Configuración de hipervínculos ---
 \hypersetup{
 	colorlinks=true,
@@ -105,4 +105,169 @@
 	\subsection*{Conclusión}
 	El estudio de la caída libre demuestra que la física real no debe reducirse a fórmulas memorizadas bajo condiciones ideales. Comprender el papel de la resistencia aerodinámica y de la velocidad límite permite superar los mitos y reconocer la complejidad con la que interactúan las fuerzas en nuestro entorno cotidiano.
 	
+	\section{Laboratorio Virtual: Movimiento Parabólico} 
+	
+	\subsection{Parámetros Iniciales y Registro de Datos} 
+	En el simulador interactivo de la Universidad de Colorado (\emph{PhET: Tiro de Proyectiles}), se configuró un cañón con los siguientes valores de disparo: 
+	\begin{itemize} 
+		\item \textbf{Rapidez inicial ($v_0$):} $15\,\text{m/s}$ 
+		\item \textbf{Ángulo de elevación ($\theta$):} $35^\circ$ 
+		\item \textbf{Altura inicial ($y_0$):} $0\,\text{m}$ (a nivel del suelo) 
+		\item \textbf{Resistencia del aire:} Desactivada 
+	\end{itemize} 
+	
+	A partir de la herramienta de medición del simulador, se registraron las coordenadas de posición horizontal ($x$) y vertical ($y$) en intervalos sucesivos de tiempo ($t$), conformando la Tabla~\ref{tab:datos_laboratorio}. 
+	
+	\begin{table}[H] 
+		\centering 
+		\small 
+		\begin{tabular}{ccc} 
+			\toprule 
+			\textbf{Tiempo $t$ [s]} & \textbf{Distancia horizontal $x$ [m]} & \textbf{Altura $y$ [m]} \\ 
+			\midrule 
+			0,0 & 0,00 & 0,00 \\ 
+			0,2 & 2,46 & 1,52 \\ 
+			0,4 & 4,91 & 2,66 \\ 
+			0,6 & 7,37 & 3,40 \\ 
+			0,8 & 9,83 & 3,74 \\ 
+			0,9 & 11,06 & 3,77 \\ 
+			1,0 & 12,29 & 3,70 \\ 
+			1,1 & 13,52 & 3,53 \\ 
+			1,2 & 14,74 & 3,26 \\ 
+			1,4 & 17,20 & 2,74 \\ 
+			1,6 & 19,66 & 1,21 \\ 
+			1,8 & 21,55 & 0,00 \\ 
+			\bottomrule 
+		\end{tabular} 
+		\caption{Registro experimental de tiempo, alcance horizontal y altura.} 
+		\label{tab:datos_laboratorio} 
+	\end{table} 
+	
+	\subsection{Gráficas} 
+	Los datos tabulados se procesaron en Excel generando curvas de dispersión y líneas de tendencia con sus respectivas ecuaciones matemáticas. 
+	
+	\subsubsection{Distancia Horizontal vs. Tiempo ($x$ vs. $t$)} 
+	\begin{figure}[H] 
+		\centering 
+		\includegraphics[width=0.78\textwidth]{xvst.png} 
+		\caption{Gráfica de distancia horizontal en función del tiempo ($x$ vs. $t$).} 
+		\label{fig:xvst} 
+	\end{figure} 
+	La regresión lineal obtenida en la gráfica es: 
+	\begin{equation} 
+		y = 12{,}137x + 0{,}0901 \quad \Longrightarrow \quad x(t) = 12{,}14\,t + 0{,}09 
+	\end{equation} 
+	Eliminando el último término ya que es cercano a $0$:
+	
+	\begin{equation} 
+		x(t) = 12{,}14\,t
+	\end{equation} 
+	
+	
+	\subsubsection{Altura vs. Tiempo ($y$ vs. $t$)} 
+	\begin{figure}[H] 
+		\centering 
+		\includegraphics[width=0.78\textwidth]{yvst.png} 
+		\caption{Gráfica de altura vertical en función del tiempo ($y$ vs. $t$).} 
+		\label{fig:yvst} 
+	\end{figure} 
+	La regresión polinómica de segundo grado obtenida es: 
+	\begin{equation} 
+		y = -4{,}6861x^2 + 8{,}3205x + 0{,}0486 \quad \Longrightarrow \quad y(t) = -4{,}69\,t^2 + 8{,}32\,t + 0{,}05 
+	\end{equation} 
+	
+	Eliminando el último término ya que es cercano a $0$:
+	
+	\begin{equation} 
+		y(t) = -4{,}69\,t^2 + 8{,}32\,t
+	\end{equation} 
+	
+	\subsubsection{Altura vs. Distancia Horizontal ($y$ vs. $x$)} 
+	\begin{figure}[H] 
+		\centering 
+		\includegraphics[width=0.78\textwidth]{yvsx.png} 
+		\caption{Gráfica de altura vertical en función de la distancia horizontal ($y$ vs. $x$).} 
+		\label{fig:yvsx} 
+	\end{figure} 
+	La curva de la trayectoria espacial parabólica obtenida corresponde a: 
+	\begin{equation} 
+		y(x) = -0{,}0325\,x^2 + 0{,}7005\,x - 0{,}001 
+	\end{equation} 
+	
+		Eliminando el último término ya que es cercano a $0$:
+	
+	\begin{equation} 
+		y(x) = -0{,}0325\,x^2 + 0{,}7005\,x
+	\end{equation} 
+	 
+	
+	\subsection{Cuestionario} 
+	
+	\subsubsection*{Pregunta 5: Significado del término constante o en notación científica} 
+	En las líneas de tendencia de Excel aparecen términos constantes independientes pequeños ($+0{,}0901$, $+0{,}0486$ y $-0{,}001$). Estos valores corresponden al punto de corte en el eje vertical ($x_0$ o $y_0$). En la experiencia real del simulador, el proyectil fue lanzado exactamente desde el origen de coordenadas ($x_0 = 0\,\text{m}$, $y_0 = 0\,\text{m}$). Por lo tanto, dichos términos representan pequeñas desviaciones por redondeo de las herramientas de medición virtual y no tienen significado físico real, pudiéndose omitir. 
+	
+	\subsubsection*{Pregunta 6: Análisis de la gráfica de Distancia Horizontal vs. Tiempo} 
+	\begin{itemize} 
+		\item \textbf{Tipo de gráfica:} Es una línea recta con pendiente positiva (función lineal de primer grado). 
+		\item \textbf{Ecuación de ajuste:} $x(t) = 12{,}14\,t$. 
+		\item \textbf{Significado:} La relación lineal demuestra que la distancia horizontal recorrida es directamente proporcional al tiempo. La pendiente constante de la recta representa la velocidad horizontal ($v_x=12,14$), confirmando que en este eje el cuerpo describe un \textbf{Movimiento Rectilíneo Uniforme (MRU)} con aceleración nula ($a_x = 0$). 
+	\end{itemize} 
+	
+	\subsubsection*{Pregunta 7: Análisis de la gráfica de Altura vs. Tiempo} 
+	\begin{itemize} 
+		\item \textbf{Tipo de gráfica:} Es una parábola cóncava hacia abajo (función polinómica de segundo grado). 
+		\item \textbf{Ecuación de ajuste:} $y(t) = -4{,}69\,t^2 + 8{,}32\,t$. 
+		\item \textbf{Significado:} Refleja que la posición vertical depende de forma no lineal con el cuadrado del tiempo, lo cual es propio de un \textbf{Movimiento Rectilíneo Uniformemente Acelerado (MRUA)}. El signo negativo en el término cuadrático evidencia el efecto desacelerador de la aceleración constante de la gravedad durante el ascenso y su efecto acelerador durante la caída. 
+	\end{itemize} 
+	
+	\subsubsection*{Pregunta 8: Análisis de la gráfica de Altura vs. Distancia Horizontal} 
+	\begin{itemize} 
+		\item \textbf{Tipo de gráfica:} Es una parábola simétrica que abre hacia abajo. 
+		\item \textbf{Ecuación de ajuste:} $y(x) = -0{,}0325\,x^2 + 0{,}7005\,x$. 
+		\item \textbf{Justificación del nombre:} Se le denomina formalmente ``movimiento parabólico'' porque la ecuación matemática que describe las coordenadas de posición en el plano $(x, y)$ corresponde a la cónica de una parábola. 
+	\end{itemize} 
+	
+	\subsubsection*{Preguntas 9 y 10: Comportamiento del Movimiento Horizontal ($x$)} 
+	\begin{itemize} 
+		\item \textbf{Variación del vector velocidad horizontal:} El vector de velocidad horizontal $\vec{v}_x$ permanece completamente constante en magnitud, dirección y sentido a lo largo de todo el recorrido. 
+		\item \textbf{Relación con la ecuación:} Que el vector no cambie se refleja en la pendiente constante de la recta $x(t) = 12{,}14\,t$. Dado que la velocidad no varía. 
+		\item \textbf{Velocidad inicial en $x$ ($v_{ix}$):} Comparando el modelo teórico $x(t) = v_{ix} \cdot t$ con la ecuación experimental, se tiene que: 
+		\begin{equation} 
+			v_{ix} = 12{,}14\,\text{m/s} 
+		\end{equation} 
+	\end{itemize} 
+	
+	\subsubsection*{Preguntas 11 y 12: Comportamiento del Movimiento Vertical ($y$)} 
+	\begin{itemize} 
+		\item \textbf{Aceleración vertical:} El vector de aceleración vertical permanece constante en todo momento, tiene un valor fijo y apunta siempre hacia abajo. Se debe a que esta aceleración es la gravedad. No posee componente horizontal porque la gravedad actúa de forma puramente vertical. 
+		\item \textbf{Velocidad vertical:} El vector $\vec{v}_y$ apunta hacia arriba al inicio con su mayor valor, disminuye gradualmente hasta hacerse cero en el punto más alto y luego cambia de sentido apuntando hacia abajo, incrementando su longitud hasta que cae. 
+		\item \textbf{Velocidad inicial en $y$ ($v_{iy}$):} En la ecuación cuadrática $y(t) = \frac{1}{2}a\,t^2 + v_{iy}\,t$, el término de velocidad es: 
+		\begin{equation} 
+			v_{iy} = 8{,}32\,\text{m/s} 
+		\end{equation} 
+		\item \textbf{Cálculo de la aceleración ($a$):} 
+		\begin{equation} 
+			\frac{1}{2}a = -4{,}6861\,\text{m/s}^2 \implies a = 2 \times (-4{,}6861\,\text{m/s}^2) = -9{,}37\,\text{m/s}^2 
+		\end{equation} 
+		\item \textbf{Correspondencia con el simulador:} El valor obtenido ($-9{,}37\,\text{m/s}^2$) coincide con una aproximación cercana al valor de la gravedad de la tierra ($g = -9{,}81\,\text{m/s}^2$), en el simulador no aparece que valor para la gravedad usan.
+	\end{itemize} 
+	
+	\subsubsection*{Pregunta 13: Cálculo Analítico y Comparación de Componentes} 
+	Aplicando la descomposición trigonométrica con los datos de lanzamiento ($v_0 = 15\,\text{m/s}$ y $\theta = 35^\circ$): 
+	\begin{align} 
+		v_{ix,\text{teórico}} &= v_0 \cdot \cos(\theta) = 15\,\text{m/s} \cdot \cos(35^\circ) = 15 \cdot 0{,}81915 \approx 12{,}29\,\text{m/s} \\ 
+		v_{iy,\text{teórico}} &= v_0 \cdot \operatorname{sen}(\theta) = 15\,\text{m/s} \cdot \operatorname{sen}(35^\circ) = 15 \cdot 0{,}57358 \approx 8{,}60\,\text{m/s} 
+	\end{align} 
+	Al contrastar los valores teóricos con los experimentales de las gráficas: 
+	\begin{itemize} 
+		\item Componente horizontal: $v_{ix,\text{exp}} = 12{,}14\,\text{m/s}$ frente a $12{,}29\,\text{m/s}$ (error relativo de apenas $1{,}2\%$). 
+		\item Componente vertical: $v_{iy,\text{exp}} = 8{,}32\,\text{m/s}$ frente a $8{,}60\,\text{m/s}$ (error relativo de apenas $3{,}2\%$). 
+	\end{itemize}  
+	
+	\subsubsection*{Preguntas 14, 15 y 16: Conclusiones Finales del Laboratorio} 
+	\begin{enumerate} 
+		\item[\textbf{14.}] \textbf{¿Por qué se denomina parabólico?:} Porque la ecuación de la trayectoria que relaciona la posición vertical en función de la horizontal ($y(x)$) es una función de segundo grado, formando una parábola. 
+		\item[\textbf{15.}] \textbf{Comportamiento horizontal:} En el eje horizontal se observa un \textbf{Movimiento Rectilíneo Uniforme (MRU)}. Ya que no actúan fuerzas netas horizontales ($F_x = 0$), la aceleración es $0$ ($a_x = 0$). 
+		\item[\textbf{16.}] \textbf{Comportamiento vertical:} El eje vertical se observa un \textbf{Movimiento Rectilíneo Uniformemente Acelerado (MRUA)} por la gravedad cómo aceleración. El cuerpo experimenta una desaceleración mientras sube, en lo más alto se queda quieto y acelera mientras cae. 
+	\end{enumerate}
 \end{document}

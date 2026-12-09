@@ -1,0 +1,835 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- PAQUETES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2cm, bottom=2.2cm, left=2cm, right=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, angles, quotes, shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% --- FUENTE SISTEMA ---
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- COLORES INSTITUCIONALES (LICEO V.A.L.) ---
+\definecolor{valblue}{RGB}{0,112,192}
+\definecolor{valdark}{RGB}{30,30,30}
+\definecolor{valgray}{RGB}{245,247,250}
+\definecolor{solcolor}{RGB}{0,80,150}
+
+% --- FONDO INSTITUCIONAL ---
+\IfFileExists{../../FondoVAL.pdf}{
+	\AddToShipoutPictureBG{
+		\AtPageLowerLeft{
+			\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{../../FondoVAL.pdf}
+		}
+	}
+}{}
+
+% --- CONFIGURACIÓN DE PÁGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \color{gray} LICEO V.A.L. -- DEPARTAMENTO DE MATEMÁTICAS}
+\fancyhead[R]{\footnotesize \color{gray} MATEMÁTICAS 6º -- BANCO TAU 15 (06M--15)}
+\fancyfoot[C]{\footnotesize \color{gray} Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ===================================================================
+% INTERRUPTOR DINÁMICO DE RESPUESTAS:
+% \showanswerstrue -> Muestra soluciones detalladas en cajas de color docente.
+% \showanswersfalse -> Oculta las respuestas SIN dejar espacios en blanco para impresión.
+% ===================================================================
+\newif\ifshowanswers
+\showanswerstrue % Cambiar a \showanswerstrue para el solucionario docente
+
+\newcommand{\solucion}[1]{%
+	\ifshowanswers
+	\par\vspace{0.12cm}%
+	\begin{tcolorbox}[
+		colback=blue!4!white,
+		colframe=valblue!80!black,
+		arc=1mm, boxrule=0.6pt,
+		left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+		title={\footnotesize\textbf{\textcolor{white}{Solución y Procedimiento:}}}
+		]
+		\color{solcolor}\footnotesize #1
+	\end{tcolorbox}%
+	\par\vspace{0.12cm}%
+	\fi
+}
+
+\begin{document}
+	
+	\begin{center}
+		{\Large \textbf{\color{valblue} LICEO V.A.L. (Vida, Amor, Luz)}}\\[0.1cm]
+		{\large \textbf{DEPARTAMENTO DE MATEMÁTICAS -- GRADO 6º}}\\[0.1cm]
+		{\Large \textbf{BANCO GENERAL DE PREPARACIÓN Y REPASO: GEOMETRÍA, ÁNGULOS Y TRIÁNGULOS}}\\[0.1cm]
+		{\small \textbf{Código: 06M--15} \quad | \quad \textbf{Unidad 15 (CENGAGE Capítulo 5: pp. 232--250)} \quad | \quad
+			\ifshowanswers \textcolor{valblue}{\textbf{[SOLUCIONARIO DOCENTE COMPLETO]}} \else \textbf{[BANCO DE EJERCICIOS PARA ESTUDIANTES]} \fi}
+	\end{center}
+	
+	\vspace{0.2cm}
+	\noindent \textbf{Nombre del Estudiante:} \underline{\hspace{7.5cm}} \hfill \textbf{Fecha:} \underline{\hspace{2.5cm}} \hfill \textbf{Curso:} \underline{\hspace{1.5cm}}
+	\vspace{0.25cm}
+	
+	\begin{tcolorbox}[colback=valgray, colframe=valdark, arc=1.2mm, boxrule=0.7pt]
+		\small \textbf{Guía del Docente y Estudiante:} Este documento es un banco riguroso y masivo de ejercicios compuestos correspondientes al \textbf{TAU 15 (06M--15)}. Está estructurado en 6 bloques temáticos integradores que combinan relaciones angulares, rectas paralelas con transversales, propiedades de triángulos (suma de ángulos internos, ángulos exteriores e isósceles) y problemas de modelación en ingeniería y estructuras. El profesor puede seleccionar y asignar ejercicios puntuales según los objetivos pedagógicos de cada sesión.
+	\end{tcolorbox}
+	\vspace{0.2cm}
+	
+	% ===================================================================
+	% BLOQUE I
+	% ===================================================================
+	\section*{\color{valblue} Bloque I: Relaciones Angulares Fundamentales y Compuestas}
+	\small \textit{Integra ángulos adyacentes, opuestos por el vértice, complementarios y suplementarios combinados con razonamiento algebraico.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Cruce de Semirrectas y Ángulo Recto Compuesto:} En la siguiente figura, las rectas $\overleftrightarrow{AB}$ y $\overleftrightarrow{CD}$ se intersecan en el punto $O$. Además, la semirrecta $\vec{OE}$ es perpendicular a $\overleftrightarrow{AB}$ ($\vec{OE} \perp \overleftrightarrow{AB}$, formando un ángulo recto $\angle AOE = 90^\circ$).
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Recta AB horizontal
+				\draw[<->, thick] (-3,0) -- (3,0);
+				\node[left] at (-3,0) {$A$};
+				\node[right] at (3,0) {$B$};
+				\fill (0,0) circle (0.05) node[below] {$O$};
+				% Perpendicular OE
+				\draw[->, thick, valblue] (0,0) -- (0,2.5) node[above] {$E$};
+				% Ángulo recto
+				\draw (0,0.3) -- (-0.3,0.3) -- (-0.3,0);
+				% Recta CD inclinada a 50 grados
+				\draw[<->, thick] (-2,-1.678) -- (2,1.678);
+				\node[above right] at (2,1.678) {$C$};
+				\node[below left] at (-2,-1.678) {$D$};
+				% Ángulo alpha entre OE y OC (40 grados)
+				\draw[->] (0,0.7) arc (90:40:0.7);
+				\node at (0.35,0.95) {$\alpha$};
+				% Ángulo BOC marcado (50 grados)
+				\draw[->] (0.8,0) arc (0:40:0.8);
+				\node at (1.2,0.25) {$50^\circ$};
+				% Ángulo AOD
+				\node at (-1.1,-0.35) {$\beta$};
+				% Ángulo DOB
+				\node at (0.8,-0.4) {$\gamma$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Determina la medida del ángulo $\alpha = \angle EOC$.
+			\item Determina la medida de los ángulos $\beta = \angle AOD$ y $\gamma = \angle DOB$.
+			\item Clasifica cada uno de los cuatro ángulos ($\angle BOC$, $\alpha$, $\beta$ y $\gamma$) según su abertura (agudo, recto u obtuso).
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} Dado que $\vec{OE} \perp \overleftrightarrow{AB}$, el ángulo plano $\angle AOB = 180^\circ$ se divide en $\angle AOE = 90^\circ$ y $\angle EOB = 90^\circ$. Como $\alpha + \angle BOC = \angle EOB = 90^\circ$, son \textbf{ángulos complementarios}. Por lo tanto: $\alpha = 90^\circ - 50^\circ = \mathbf{40^\circ}$.\\[0.1cm]
+			\textbf{b)} $\angle AOD$ y $\angle BOC$ son \textbf{opuestos por el vértice}, por lo que $\beta = \angle AOD = \angle BOC = \mathbf{50^\circ}$.\\
+			$\angle DOB$ forma un par lineal (suplementario) con $\angle BOC$: $\gamma = 180^\circ - 50^\circ = \mathbf{130^\circ}$. (También es opuesto por el vértice a $\angle AOC = 90^\circ + 40^\circ = 130^\circ$).\\[0.1cm]
+			\textbf{c) Clasificación:} $\angle BOC = 50^\circ$ (\textbf{Agudo}), $\alpha = 40^\circ$ (\textbf{Agudo}), $\beta = 50^\circ$ (\textbf{Agudo}), $\gamma = 130^\circ$ (\textbf{Obtuso}).
+		}
+		
+		\item \textbf{Ecuación Compuesta entre Complemento y Suplemento:} El suplemento de un ángulo $\theta$ es igual al cuádruple de su complemento.
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Escribe algebraicamente la expresión del suplemento de $\theta$ y del complemento de $\theta$.
+			\item Plantea la ecuación lineal correspondiente y resuélvela paso a paso para encontrar la medida del ángulo $\theta$.
+			\item Una vez hallado $\theta$, calcula el complemento de la mitad de dicho ángulo: $\text{Comp}\left(\dfrac{\theta}{2}\right)$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} Complemento: $90^\circ - \theta$. \quad Suplemento: $180^\circ - \theta$.\\[0.1cm]
+			\textbf{b)} Planteamos la ecuación:
+			$$180^\circ - \theta = 4(90^\circ - \theta)$$
+			Aplicamos propiedad distributiva:
+			$$180^\circ - \theta = 360^\circ - 4\theta$$
+			Sumamos $4\theta$ y restamos $180^\circ$ a ambos lados:
+			$$4\theta - \theta = 360^\circ - 180^\circ \implies 3\theta = 180^\circ \implies \theta = \frac{180^\circ}{3} = \mathbf{60^\circ}$$
+			\textbf{c)} La mitad del ángulo es $\dfrac{\theta}{2} = \dfrac{60^\circ}{2} = 30^\circ$. Su complemento es $90^\circ - 30^\circ = \mathbf{60^\circ}$.
+		}
+		
+		\item \textbf{Ángulos Consecutivos sobre una Línea Recta (Par Lineal Múltiple):} Cuatro semirrectas parten de un mismo punto $O$ sobre una línea recta $\overleftrightarrow{PQ}$, formando cuatro ángulos adyacentes consecutivos como se ilustra a continuación:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\draw[<->, thick] (-3.5,0) -- (3.5,0);
+				\node[left] at (-3.5,0) {$P$};
+				\node[right] at (3.5,0) {$Q$};
+				\fill (0,0) circle (0.05) node[below] {$O$};
+				% Rayo 1 a 40°
+				\draw[->, thick] (0,0) -- (40:2.8);
+				% Rayo 2 a 85°
+				\draw[->, thick] (0,0) -- (85:2.8);
+				% Rayo 3 a 140°
+				\draw[->, thick] (0,0) -- (140:2.8);
+				\node at (25:1.6) {$2x$};
+				\node at (62:1.6) {$3x - 10^\circ$};
+				\node at (112:1.6) {$x + 30^\circ$};
+				\node at (160:1.6) {$2x + 10^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Plantea la ecuación geométrica fundamentada en que los cuatro ángulos suman un ángulo llano ($180^\circ$).
+			\item Resuelve la ecuación para encontrar el valor exacto de la incógnita $x$.
+			\item Determina la medida numérica en grados de cada uno de los cuatro ángulos y comprueba que su suma sea exactamente $180^\circ$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La suma de todos los ángulos adyacentes sobre una recta es $180^\circ$:
+			$$(2x) + (3x - 10^\circ) + (x + 30^\circ) + (2x + 10^\circ) = 180^\circ$$
+			\textbf{b)} Agrupamos términos semejantes:
+			$$(2x + 3x + x + 2x) + (-10^\circ + 30^\circ + 10^\circ) = 180^\circ$$
+			$$8x + 30^\circ = 180^\circ \implies 8x = 150^\circ \implies x = \frac{150^\circ}{8} = \mathbf{18,75^\circ} = \mathbf{18^\circ 45'}$$
+			\textbf{c) Medidas de los ángulos:}
+			\begin{itemize}[itemsep=0.05cm]
+				\item Ángulo 1: $2(18,75^\circ) = \mathbf{37,5^\circ}$.
+				\item Ángulo 2: $3(18,75^\circ) - 10^\circ = 56,25^\circ - 10^\circ = \mathbf{46,25^\circ}$.
+				\item Ángulo 3: $18,75^\circ + 30^\circ = \mathbf{48,75^\circ}$.
+				\item Ángulo 4: $2(18,75^\circ) + 10^\circ = 37,5^\circ + 10^\circ = \mathbf{47,5^\circ}$.
+			\end{itemize}
+			Comprobación: $37,5^\circ + 46,25^\circ + 48,75^\circ + 47,5^\circ = \mathbf{180,0^\circ}$.
+		}
+		
+		\item \textbf{Demostración con Bisectrices de Ángulos Complementarios:} Se tienen dos ángulos adyacentes $\angle AOB$ y $\angle BOC$ que son complementarios ($\angle AOB + \angle BOC = 90^\circ$). Se trazan las semirrectas $\vec{OM}$ y $\vec{ON}$, que son las bisectrices de $\angle AOB$ y $\angle BOC$ respectivamente.
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Define con precisión qué es una \textbf{bisectriz} de un ángulo.
+			\item Si $\angle AOB = 2\alpha$ y $\angle BOC = 2\beta$, expresa el ángulo formado entre las dos bisectrices $\angle MON$ en términos de $\alpha$ y $\beta$.
+			\item Demuestra matemáticamente que el ángulo entre las bisectrices de dos ángulos complementarios adyacentes siempre es constante e igual a $45^\circ$, independientemente de las medidas individuales de cada ángulo.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La \textbf{bisectriz} es la semirrecta que divide a un ángulo en dos ángulos adyacentes de exactamente la misma medida (congruentes).\\[0.1cm]
+			\textbf{b)} Si $\angle AOB = 2\alpha$, su bisectriz $\vec{OM}$ determina dos ángulos de medida $\alpha$. Si $\angle BOC = 2\beta$, su bisectriz $\vec{ON}$ determina dos ángulos de medida $\beta$. El ángulo formado entre las dos bisectrices es $\angle MON = \alpha + \beta$.\\[0.1cm]
+			\textbf{c)} Como $\angle AOB$ y $\angle BOC$ son complementarios:
+			$$\angle AOB + \angle BOC = 90^\circ \implies 2\alpha + 2\beta = 90^\circ$$
+			Factorizamos el 2 y dividimos toda la ecuación entre 2:
+			$$2(\alpha + \beta) = 90^\circ \implies \alpha + \beta = \frac{90^\circ}{2} = 45^\circ$$
+			Dado que $\angle MON = \alpha + \beta$, se concluye que $\angle MON = \mathbf{45^\circ}$ para cualquier par de ángulos complementarios adyacentes.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE II
+	% ===================================================================
+	\section*{\color{valblue} Bloque II: Rectas Paralelas Cortadas por Transversales (Sistemas Compuestos)}
+	\small \textit{Aplica los postulados y teoremas de ángulos alternos internos, alternos externos, correspondientes y conjugados en configuraciones algebraicas y figuras poligonales.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Sistema Fundamental con Ecuaciones Conjugadas e Identificación Completa:} En la siguiente figura, las rectas horizontales $L_1$ y $L_2$ son paralelas ($L_1 \parallel L_2$), y la recta $T$ es una transversal secante. Se conocen dos ángulos conjugados internos cuyas medidas algebraicas son $(5x - 20^\circ)$ y $(3x + 40^\circ)$.
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Paralelas L1 y L2
+				\draw[<->, thick] (-3, 1.5) -- (3, 1.5) node[right] {$L_1$};
+				\draw[<->, thick] (-3, -1.5) -- (3, -1.5) node[right] {$L_2$};
+				% Transversal T
+				\draw[<->, thick, valblue] (-1.5, -2.5) -- (1.5, 2.5) node[above] {$T$};
+				% Intersección superior (0.9, 1.5)
+				\coordinate (I1) at (0.9, 1.5);
+				\node at (0.5, 1.9) {$1$};
+				\node at (1.4, 1.9) {$2$};
+				\node at (0.2, 1.1) {$5x - 20^\circ$};
+				\node at (1.5, 1.1) {$4$};
+				% Intersección inferior (-0.9, -1.5)
+				\coordinate (I2) at (-0.9, -1.5);
+				\node at (-1.5, -1.1) {$5$};
+				\node at (-0.1, -1.1) {$3x + 40^\circ$};
+				\node at (-1.4, -1.9) {$7$};
+				\node at (-0.4, -1.9) {$8$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Explica por qué los ángulos conjugados internos entre paralelas son suplementarios ($= 180^\circ$) y no congruentes.
+			\item Plantea la ecuación, resuelve el valor de $x$ y halla la medida numérica en grados de cada uno de estos dos ángulos.
+			\item Determina la medida de los 6 ángulos restantes numerados del $1$ al $8$, justificando formalmente cada pareja con el postulado correspondiente (alternos internos, alternos externos o correspondientes).
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} Los ángulos conjugados internos están situados en el mismo semiplano respecto a la transversal y entre las paralelas. Como uno es agudo y el otro obtuso, la suma de sus aberturas equivale a un par lineal transportado por paralelismo: son \textbf{suplementarios} ($= 180^\circ$).\\[0.1cm]
+			\textbf{b)} Planteamos la ecuación:
+			$$(5x - 20^\circ) + (3x + 40^\circ) = 180^\circ \implies 8x + 20^\circ = 180^\circ \implies 8x = 160^\circ \implies x = \mathbf{20^\circ}$$
+			Sustituimos el valor de $x$:
+			$$\angle 3 = 5(20^\circ) - 20^\circ = 100^\circ - 20^\circ = \mathbf{80^\circ}$$
+			$$\angle 6 = 3(20^\circ) + 40^\circ = 60^\circ + 40^\circ = \mathbf{100^\circ}$$
+			\textbf{c) Medidas de los 8 ángulos:}
+			\begin{itemize}[itemsep=0.05cm]
+				\item $\angle 1 = \angle 4 = \angle 5 = \angle 8 = \mathbf{100^\circ}$ ($\angle 1$ y $\angle 4$ opuestos por el vértice; $\angle 1$ y $\angle 5$ correspondientes; $\angle 4$ y $\angle 5$ alternos internos).
+				\item $\angle 2 = \angle 3 = \angle 6 = \angle 7 = \mathbf{80^\circ}$ ($\angle 2$ y $\angle 3$ opuestos por el vértice; $\angle 3$ y $\angle 7$ correspondientes; $\angle 3$ y $\angle 6$ alternos internos).
+			\end{itemize}
+		}
+		
+		\item \textbf{El Teorema de la ``M'' (Ángulos en Zig-Zag entre Paralelas):} En la siguiente figura, las rectas $L_1$ y $L_2$ son estrictamente paralelas ($L_1 \parallel L_2$). Una línea quebrada une ambas rectas formando un vértice intermedio $V$.
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Paralelas L1 y L2
+				\draw[<->, thick] (-3, 1.8) -- (3, 1.8) node[right] {$L_1$};
+				\draw[<->, thick] (-3, -1.8) -- (3, -1.8) node[right] {$L_2$};
+				% Puntos
+				\coordinate (A) at (-1.5, 1.8);
+				\coordinate (V) at (0.8, 0);
+				\coordinate (B) at (-1.2, -1.8);
+				\draw[ultra thick, valblue] (A) -- (V) -- (B);
+				\fill (V) circle (0.06) node[right] {$V$};
+				% Ángulo en A hacia la izquierda (38°)
+				\draw[thick] (-0.8, 1.8) arc (0:-38:0.7);
+				\node at (-0.4, 1.5) {$38^\circ$};
+				% Ángulo en B hacia la izquierda (48°)
+				\draw[thick] (-0.5, -1.8) arc (0:48:0.7);
+				\node at (-0.2, -1.4) {$48^\circ$};
+				% Ángulo incógnita en V (apuntando a la izquierda)
+				\draw[thick, red!80!black] (0.4, 0.3) arc (142:228:0.5);
+				\node[left, red!80!black] at (0.3, 0) {$x$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Traza mentalmente o dibuja una recta auxiliar $L_3$ que pase por el vértice $V$ y sea paralela a $L_1$ y $L_2$.
+			\item Utilizando el teorema de los ángulos alternos internos en cada una de las dos secciones, calcula el valor exacto del ángulo $x$.
+			\item Enuncia la regla general de los ángulos en zig-zag (la suma de los ángulos que apuntan hacia un lado es igual a la suma de los que apuntan hacia el otro lado).
+		\end{enumerate}
+		\solucion{
+			\textbf{a) y b)} Al trazar la recta auxiliar $L_3 \parallel L_1 \parallel L_2$ por el vértice $V$, el ángulo $x$ queda dividido en dos partes: $x = x_1 + x_2$.\\
+			Por ser alternos internos entre $L_1$ y $L_3$: $x_1 = 38^\circ$.\\
+			Por ser alternos internos entre $L_3$ y $L_2$: $x_2 = 48^\circ$.\\
+			Por adición de ángulos adyacentes:
+			$$x = x_1 + x_2 = 38^\circ + 48^\circ = \mathbf{86^\circ}$$
+			\textbf{c) Regla general:} En cualquier línea poligonal continua entre dos rectas paralelas, la suma de las medidas de los ángulos convexos que abren hacia la derecha es exactamente igual a la suma de las medidas de los ángulos convexos que abren hacia la izquierda: $\sum \text{Ángulos}_{\text{izq}} = \sum \text{Ángulos}_{\text{der}}$.
+		}
+		
+		\item \textbf{Doble Transversal Secante con Intersección Central:} Dos rectas paralelas $L_1 \parallel L_2$ son cortadas por dos rectas transversales $T_1$ y $T_2$ que se cruzan en un punto interior $P$ situado exactamente entre ambas paralelas:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Paralelas
+				\draw[<->, thick] (-3, 1.6) -- (3, 1.6) node[right] {$L_1$};
+				\draw[<->, thick] (-3, -1.6) -- (3, -1.6) node[right] {$L_2$};
+				% Transversal 1
+				\draw[<->, thick, valblue] (-2.2, 2.0) -- (2.2, -2.0) node[below] {$T_1$};
+				% Transversal 2
+				\draw[<->, thick, valdark] (2.0, 2.0) -- (-2.0, -2.0) node[below] {$T_2$};
+				% Punto P
+				\fill (0,0) circle (0.06) node[right=4pt] {$P$};
+				% Ángulos dados
+				\node at (-1.2, 1.3) {$42^\circ$};
+				\node at (1.0, 1.3) {$65^\circ$};
+				% Ángulo incógnita
+				\node at (0, 0.5) {$\theta$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Determina los ángulos de la base superior del triángulo formado por $L_1$ y el punto $P$.
+			\item Calcula la medida del ángulo vertical superior $\theta = \angle APB$.
+			\item Halla todos los ángulos internos del triángulo inferior delimitado por $L_2$ y el punto $P$, justificando por qué este triángulo inferior tiene exactamente las mismas medidas angulares que el triángulo superior.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo superior $\triangle ABP$, los dos ángulos adyacentes a la recta $L_1$ miden $42^\circ$ y $65^\circ$.\\[0.1cm]
+			\textbf{b)} Por el teorema de la suma de los ángulos internos de un triángulo:
+			$$\theta + 42^\circ + 65^\circ = 180^\circ \implies \theta + 107^\circ = 180^\circ \implies \theta = 180^\circ - 107^\circ = \mathbf{73^\circ}$$
+			\textbf{c)} En el triángulo inferior $\triangle CDP$:
+			\begin{itemize}[itemsep=0.05cm]
+				\item El ángulo en el vértice $P$ es opuesto por el vértice a $\theta$, luego mide $\mathbf{73^\circ}$.
+				\item El ángulo en $C$ es alterno interno con el ángulo de $42^\circ$ sobre $L_1$, luego mide $\mathbf{42^\circ}$.
+				\item El ángulo en $D$ es alterno interno con el ángulo de $65^\circ$ sobre $L_1$, luego mide $\mathbf{65^\circ}$.
+			\end{itemize}
+			Ambos triángulos tienen exactamente los mismos ángulos porque están formados por rectas secantes que cruzan rectas paralelas, produciendo parejas de ángulos alternos internos congruentes y ángulos opuestos por el vértice congruentes.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE III
+	% ===================================================================
+	\section*{\color{valblue} Bloque III: Triángulos -- Teorema Fundamental y Ángulo Exterior}
+	\small \textit{Calcula ángulos internos y externos en triángulos mediante ecuaciones algebraicas y clasifica de forma doble (por lados y por ángulos).}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Ecuación Algebraica y Doble Clasificación de un Triángulo:} Las medidas de los tres ángulos interiores de un triángulo $\triangle ABC$ están dadas por las siguientes expresiones algebraicas en términos de la variable $x$:
+		$$\angle A = 2x + 15^\circ, \qquad \angle B = 3x - 10^\circ, \qquad \angle C = x + 25^\circ$$
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Enuncia el Teorema Fundamental de la suma de los ángulos interiores de un triángulo.
+			\item Plantea la ecuación lineal correspondiente y resuélvela para hallar el valor numérico de $x$.
+			\item Calcula la medida exacta en grados de los tres ángulos $\angle A$, $\angle B$ y $\angle C$.
+			\item Realiza la doble clasificación del triángulo: según sus ángulos (acutángulo, rectángulo u obtusángulo) y según sus lados (escaleno, isósceles o equilátero).
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La suma de las medidas de los tres ángulos interiores de cualquier triángulo en la geometría plana es siempre igual a $180^\circ$.\\[0.1cm]
+			\textbf{b)} Planteamos y resolvemos la ecuación:
+			$$(2x + 15^\circ) + (3x - 10^\circ) + (x + 25^\circ) = 180^\circ$$
+			$$(2x + 3x + x) + (15^\circ - 10^\circ + 25^\circ) = 180^\circ$$
+			$$6x + 30^\circ = 180^\circ \implies 6x = 150^\circ \implies x = \frac{150^\circ}{6} = \mathbf{25^\circ}$$
+			\textbf{c) Medidas de los ángulos:}
+			$$\angle A = 2(25^\circ) + 15^\circ = 50^\circ + 15^\circ = \mathbf{65^\circ}$$
+			$$\angle B = 3(25^\circ) - 10^\circ = 75^\circ - 10^\circ = \mathbf{65^\circ}$$
+			$$\angle C = 25^\circ + 25^\circ = \mathbf{50^\circ}$$
+			Comprobación: $65^\circ + 65^\circ + 50^\circ = 180^\circ$.\\[0.1cm]
+			\textbf{d) Doble Clasificación:}
+			\begin{itemize}[itemsep=0.05cm]
+				\item Según sus ángulos: Es un triángulo \textbf{Acutángulo} (los tres ángulos son estrictamente menores a $90^\circ$).
+				\item Según sus lados: Es un triángulo \textbf{Isósceles} (tiene dos ángulos interiores congruentes de $65^\circ$, lo que garantiza que sus dos lados opuestos tienen la misma longitud).
+			\end{itemize}
+		}
+		
+		\item \textbf{El Teorema del Ángulo Exterior en Triángulos:} Observa el siguiente triángulo donde uno de sus lados ha sido prolongado en línea recta formando el ángulo exterior $\angle ACD$:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\coordinate (A) at (0, 2.6);
+				\coordinate (B) at (-2, 0);
+				\coordinate (C) at (2.5, 0);
+				\coordinate (D) at (4.2, 0);
+				\draw[thick] (A) -- (B) -- (C) -- cycle;
+				\draw[thick, dashed] (C) -- (D);
+				\node[above] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[below] at (C) {$C$};
+				% Ángulos internos A y B
+				\node at (-1.3, 0.35) {$48^\circ$};
+				\node at (0, 2.0) {$3x + 6^\circ$};
+				% Ángulo exterior en C
+				\draw[thick, red!80!black] (2.9, 0) arc (0:135:0.4);
+				\node[right, red!80!black] at (2.7, 0.6) {$126^\circ$};
+				% Ángulo interior C
+				\node at (1.9, 0.35) {$y$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Enuncia el Teorema del Ángulo Exterior de un triángulo.
+			\item Utiliza el teorema del ángulo exterior para plantear una ecuación directa que permita hallar el valor de $x$.
+			\item Calcula la medida del ángulo interior $\angle A$ y del ángulo interior $y = \angle ACB$.
+			\item Comprueba que la suma de los tres ángulos interiores del triángulo $\triangle ABC$ sea igual a $180^\circ$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La medida de cualquier ángulo exterior de un triángulo es exactamente igual a la suma de las medidas de los dos ángulos interiores no adyacentes a él.\\[0.1cm]
+			\textbf{b)} Aplicando el teorema directamente:
+			$$\angle B + \angle A = \text{Ángulo exterior en } C$$
+			$$48^\circ + (3x + 6^\circ) = 126^\circ \implies 3x + 54^\circ = 126^\circ \implies 3x = 72^\circ \implies x = \mathbf{24^\circ}$$
+			\textbf{c) Medidas de los ángulos:}
+			$$\angle A = 3(24^\circ) + 6^\circ = 72^\circ + 6^\circ = \mathbf{78^\circ}$$
+			El ángulo $y = \angle ACB$ es suplementario al ángulo exterior de $126^\circ$:
+			$$y = 180^\circ - 126^\circ = \mathbf{54^\circ}$$
+			\textbf{d) Comprobación:}
+			$$\angle A + \angle B + \angle C = 78^\circ + 48^\circ + 54^\circ = \mathbf{180^\circ}$$
+		}
+		
+		\item \textbf{Suma de los Ángulos Exteriores de un Triángulo:} Un triángulo cualquiera tiene tres ángulos exteriores (uno en cada vértice al prolongar los lados en un mismo sentido de giro).
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Si dos de los ángulos exteriores de un triángulo miden $115^\circ$ y $135^\circ$, calcula inmediatamente la medida del tercer ángulo exterior sabiendo que la suma total de los ángulos exteriores de cualquier polígono convexo es $360^\circ$.
+			\item A partir de los tres ángulos exteriores, calcula la medida de los tres ángulos interiores correspondientes mediante pares lineales.
+			\item Verifica que la suma de los tres ángulos interiores calculados dé exactamente $180^\circ$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La suma de los tres ángulos exteriores de un triángulo es $360^\circ$:
+			$$\theta_{\text{ext}, 3} = 360^\circ - (115^\circ + 135^\circ) = 360^\circ - 250^\circ = \mathbf{110^\circ}$$
+			\textbf{b)} Cada ángulo interior es suplementario a su respectivo ángulo exterior:
+			\begin{itemize}[itemsep=0.05cm]
+				\item $\angle_1 = 180^\circ - 115^\circ = \mathbf{65^\circ}$.
+				\item $\angle_2 = 180^\circ - 135^\circ = \mathbf{45^\circ}$.
+				\item $\angle_3 = 180^\circ - 110^\circ = \mathbf{70^\circ}$.
+			\end{itemize}
+			\textbf{c) Comprobación interior:} $65^\circ + 45^\circ + 70^\circ = \mathbf{180^\circ}$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE IV
+	% ===================================================================
+	\section*{\color{valblue} Bloque IV: Triángulos Especiales (Isósceles, Equiláteros y Rectángulos)}
+	\small \textit{Aplica propiedades de lados y ángulos congruentes, alturas perpendiculares y figuras yuxtapuestas.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Triángulo Isósceles con Ecuaciones en la Base y el Vértice:} En el triángulo $\triangle PQR$, los lados $\overline{PQ}$ y $\overline{PR}$ tienen exactamente la misma longitud ($PQ = PR$). El ángulo del vértice superior $P$ mide $(4x - 10)^\circ$ y uno de los ángulos de la base mide $(x + 35)^\circ$.
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\coordinate (P) at (0, 3.2);
+				\coordinate (Q) at (-2.2, 0);
+				\coordinate (R) at (2.2, 0);
+				\draw[thick] (P) -- (Q) -- (R) -- cycle;
+				% Marcas de lados iguales
+				\draw[thick, valblue] (-1.2, 1.6) -- (-1.0, 1.6);
+				\draw[thick, valblue] (1.0, 1.6) -- (1.2, 1.6);
+				\node[above] at (P) {$P$};
+				\node[below left] at (Q) {$Q$};
+				\node[below right] at (R) {$R$};
+				\node at (0, 2.4) {$4x - 10^\circ$};
+				\node at (-1.3, 0.4) {$x + 35^\circ$};
+				\node at (1.4, 0.4) {$?$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item ¿Cuánto mide el otro ángulo de la base ($\angle R$)? Justifica enunciando el Teorema del Triángulo Isósceles.
+			\item Plantea la ecuación de la suma de los tres ángulos del triángulo y resuélvela para hallar $x$.
+			\item Encuentra la medida en grados de los tres ángulos y clasifica el triángulo según sus ángulos.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} Por el Teorema del Triángulo Isósceles, a lados de igual longitud se oponen ángulos de igual medida (los ángulos basales son congruentes). Por lo tanto: $\angle R = \angle Q = \mathbf{x + 35^\circ}$.\\[0.1cm]
+			\textbf{b)} Planteamos la ecuación:
+			$$(4x - 10^\circ) + (x + 35^\circ) + (x + 35^\circ) = 180^\circ$$
+			$$6x + 60^\circ = 180^\circ \implies 6x = 120^\circ \implies x = \mathbf{20^\circ}$$
+			\textbf{c) Medidas de los ángulos:}
+			\begin{itemize}[itemsep=0.05cm]
+				\item Ángulos de la base: $\angle Q = \angle R = 20^\circ + 35^\circ = \mathbf{55^\circ}$.
+				\item Ángulo del vértice: $\angle P = 4(20^\circ) - 10^\circ = 80^\circ - 10^\circ = \mathbf{70^\circ}$.
+			\end{itemize}
+			Comprobación: $55^\circ + 55^\circ + 70^\circ = 180^\circ$.\\
+			Como los tres ángulos son menores a $90^\circ$, el triángulo es \textbf{Acutángulo Isósceles}.
+		}
+		
+		\item \textbf{Figura Compuesta: Triángulo Equilátero adosado a un Triángulo Rectángulo Isósceles:} Se construye una figura poligonal uniendo un triángulo equilátero $\triangle ABD$ y un triángulo rectángulo isósceles $\triangle BCD$ que comparten el lado común $\overline{BD}$, como se muestra a continuación:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Triángulo equilátero ABD con base BD horizontal
+				\coordinate (B) at (0,0);
+				\coordinate (D) at (3,0);
+				\coordinate (A) at (1.5, 2.598); % 3 * sin(60) = 2.598
+				% Triángulo rectángulo isósceles BCD hacia abajo (recto en C)
+				\coordinate (C) at (1.5, -1.5);
+				\draw[thick, valblue, fill=blue!5] (A) -- (B) -- (C) -- (D) -- cycle;
+				\draw[thick, dashed] (B) -- (D);
+				% Símbolo ángulo recto en C
+				\draw (1.3, -1.3) -- (1.5, -1.1) -- (1.7, -1.3);
+				\node[above] at (A) {$A$};
+				\node[left] at (B) {$B$};
+				\node[right] at (D) {$D$};
+				\node[below] at (C) {$C$};
+				\node at (1.5, 1.0) {\small Equilátero};
+				\node at (1.5, -0.6) {\small Rectángulo Isósceles};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item ¿Cuánto mide cada uno de los tres ángulos interiores del triángulo equilátero $\triangle ABD$? Justifica tu respuesta.
+			\item ¿Cuánto miden los ángulos agudos $\angle DBC$ y $\angle BDC$ del triángulo rectángulo isósceles $\triangle BCD$?
+			\item Calcula la medida del ángulo compuesto total $\angle ABC = \angle ABD + \angle DBC$ y del ángulo $\angle ADC = \angle ADB + \angle BDC$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En un triángulo equilátero, los tres lados y los tres ángulos son congruentes (equiángulo). Cada ángulo interior mide: $\frac{180^\circ}{3} = \mathbf{60^\circ}$. Por tanto: $\angle DAB = \angle ABD = \angle ADB = 60^\circ$.\\[0.1cm]
+			\textbf{b)} En el triángulo rectángulo isósceles $\triangle BCD$, el ángulo recto mide $\angle C = 90^\circ$. Los dos ángulos agudos basales son congruentes y complementarios:
+			$$\angle DBC = \angle BDC = \frac{180^\circ - 90^\circ}{2} = \mathbf{45^\circ}$$
+			\textbf{c) Ángulos compuestos totales:}
+			$$\angle ABC = \angle ABD + \angle DBC = 60^\circ + 45^\circ = \mathbf{105^\circ}$$
+			$$\angle ADC = \angle ADB + \angle BDC = 60^\circ + 45^\circ = \mathbf{105^\circ}$$
+		}
+		
+		\item \textbf{Triángulo Rectángulo y Altura a la Hipotenusa:} En el triángulo rectángulo $\triangle ABC$ (recto en el vértice $B$, $\angle B = 90^\circ$), el ángulo agudo $\angle A$ mide $34^\circ$. Desde el vértice $B$ se traza el segmento $\overline{BH}$ perpendicular a la hipotenusa $\overline{AC}$ ($\overline{BH} \perp \overline{AC}$, con $H$ sobre $\overline{AC}$):
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\coordinate (A) at (0,0);
+				\coordinate (C) at (5,0);
+				\coordinate (B) at (3.436, 2.318);
+				\coordinate (H) at (3.436, 0);
+				\draw[thick] (A) -- (B) -- (C) -- cycle;
+				\draw[thick, valblue] (B) -- (H);
+				% Ángulo recto en B
+				\draw[shift={(B)}, rotate=-56] (0,-0.3) -- (0.3,-0.3) -- (0.3,0);
+				% Ángulo recto en H
+				\draw (3.436, 0.3) -- (3.136, 0.3) -- (3.136, 0);
+				\node[below left] at (A) {$A$};
+				\node[above] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+				\node[below] at (H) {$H$};
+				\node at (0.8, 0.3) {$34^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Calcula la medida del ángulo agudo $\angle C$ en el triángulo original $\triangle ABC$.
+			\item Calcula las medidas de los dos ángulos en que la altura divide al ángulo recto: $\angle ABH$ y $\angle CBH$.
+			\item Demuestra que los dos subtriángulos formados ($\triangle ABH$ y $\triangle CBH$) tienen exactamente los mismos ángulos que el triángulo mayor original.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo rectángulo $\triangle ABC$, los ángulos agudos son complementarios:
+			$$\angle C = 90^\circ - \angle A = 90^\circ - 34^\circ = \mathbf{56^\circ}$$
+			\textbf{b)} En el subtriángulo rectángulo $\triangle ABH$ (recto en $H$):
+			$$\angle ABH = 90^\circ - \angle A = 90^\circ - 34^\circ = \mathbf{56^\circ}$$
+			Como $\angle ABC = 90^\circ$:
+			$$\angle CBH = 90^\circ - \angle ABH = 90^\circ - 56^\circ = \mathbf{34^\circ}$$
+			(O también en $\triangle CBH$: $\angle CBH = 90^\circ - \angle C = 90^\circ - 56^\circ = 34^\circ$).\\[0.1cm]
+			\textbf{c)} Los tres triángulos ($\triangle ABC$, $\triangle ABH$ y $\triangle CBH$) poseen exactamente los mismos ángulos interiores: $90^\circ$, $34^\circ$ y $56^\circ$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE V
+	% ===================================================================
+	\section*{\color{valblue} Bloque V: Ejercicios Compuestos de Integración Máxima}
+	\small \textit{Problemas integradores que combinan rectas paralelas, transversales y propiedades de triángulos en una sola estructura geométrica.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Demostración Clásica de la Suma de Ángulos usando Paralelas:} Por el vértice superior $A$ de un triángulo $\triangle ABC$, se traza una recta auxiliar $L$ que es estrictamente paralela al lado base $\overline{BC}$ ($L \parallel \overline{BC}$):
+		\begin{center}
+			\begin{tikzpicture}[scale=1.2, >=stealth]
+				% Recta L arriba
+				\draw[<->, thick, valblue] (-3, 2.5) -- (3, 2.5) node[right] {$L$};
+				% Vértice A en (0, 2.5)
+				\coordinate (A) at (0, 2.5);
+				\coordinate (B) at (-2, 0);
+				\coordinate (C) at (2.5, 0);
+				% Triángulo
+				\draw[thick] (A) -- (B) -- (C) -- cycle;
+				% Base prolongada
+				\draw[<->, dashed] (-2.8, 0) -- (3.2, 0) node[right] {$\text{Base } BC$};
+				\node[above] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+				% Ángulos en A
+				\node at (-0.8, 2.2) {$\hat{1}$};
+				\node at (0, 2.0) {$\hat{2}$};
+				\node at (0.8, 2.2) {$\hat{3}$};
+				% Ángulos en B y C
+				\node at (-1.5, 0.3) {$\angle B$};
+				\node at (1.8, 0.3) {$\angle C$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Justifica por qué el ángulo $\hat{1}$ es congruente al ángulo $\angle B$ y por qué el ángulo $\hat{3}$ es congruente al ángulo $\angle C$, mencionando la posición de las secantes $\overline{AB}$ y $\overline{AC}$.
+			\item ¿Qué tipo de ángulo forman juntos $\hat{1} + \hat{2} + \hat{3}$ sobre la recta $L$? ¿Cuánto suman exactamente?
+			\item A partir de lo anterior, concluye formalmente la demostración geométrica de que $\angle A + \angle B + \angle C = 180^\circ$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} La recta $L$ y la base $\overleftrightarrow{BC}$ son paralelas. Al considerar el segmento $\overline{AB}$ como una recta transversal, los ángulos $\hat{1}$ y $\angle B$ son \textbf{alternos internos}, por lo que $\hat{1} = \angle B$. De igual manera, al considerar el segmento $\overline{AC}$ como transversal, los ángulos $\hat{3}$ y $\angle C$ son \textbf{alternos internos}, por lo que $\hat{3} = \angle C$.\\[0.1cm]
+			\textbf{b)} Sobre la recta $L$, los tres ángulos $\hat{1}$, $\hat{2}$ y $\hat{3}$ son consecutivos y forman un \textbf{ángulo llano}:
+			$$\hat{1} + \hat{2} + \hat{3} = 180^\circ$$
+			\textbf{c)} Como $\hat{2} = \angle A$, sustituimos $\hat{1}$ por $\angle B$ y $\hat{3}$ por $\angle C$:
+			$$\angle B + \angle A + \angle C = 180^\circ \implies \mathbf{\angle A + \angle B + \angle C = 180^\circ}$$
+			Esto demuestra rigurosamente que la suma de los ángulos internos de todo triángulo es $180^\circ$.
+		}
+		
+		\item \textbf{Triángulo Isósceles entre Rectas Paralelas:} En la siguiente figura, las rectas $L_1$ y $L_2$ son paralelas ($L_1 \parallel L_2$). Los segmentos $\overline{AB}$ y $\overline{AC}$ forman un triángulo con la recta inferior, con la condición de que $AB = AC$:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\draw[<->, thick] (-3, 2.0) -- (3, 2.0) node[right] {$L_1$};
+				\draw[<->, thick] (-3, -1.0) -- (3, -1.0) node[right] {$L_2$};
+				\coordinate (A) at (0, 2.0);
+				\coordinate (B) at (-1.8, -1.0);
+				\coordinate (C) at (1.8, -1.0);
+				\draw[ultra thick, valblue] (A) -- (B) -- (C) -- cycle;
+				% Marcas de lados iguales
+				\draw[thick] (-1.0, 0.5) -- (-0.8, 0.5);
+				\draw[thick] (0.8, 0.5) -- (1.0, 0.5);
+				\node[above] at (A) {$A$};
+				\node[below left] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+				% Ángulo externo dado en L1 a la izquierda
+				\draw[thick] (-0.8, 2.0) arc (180:236.3:0.8);
+				\node[left] at (-0.6, 1.6) {$56^\circ$};
+				\node at (0, 1.4) {$x$};
+				\node at (-1.1, -0.7) {$y$};
+				\node at (1.1, -0.7) {$z$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Determina el ángulo $y = \angle ABC$ aplicando el concepto de ángulos alternos internos con el ángulo de $56^\circ$.
+			\item Deduce el ángulo $z = \angle ACB$ utilizando las propiedades del triángulo isósceles.
+			\item Calcula la medida del ángulo del vértice superior $x = \angle BAC$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} El ángulo de $56^\circ$ sobre la recta $L_1$ y el ángulo interior $y = \angle ABC$ son \textbf{alternos internos} respecto a la transversal $\overline{AB}$. Por lo tanto: $y = \mathbf{56^\circ}$.\\[0.1cm]
+			\textbf{b)} Como el triángulo es isósceles con $AB = AC$, los ángulos de la base son iguales: $z = \angle ACB = y = \mathbf{56^\circ}$.\\[0.1cm]
+			\textbf{c)} Aplicando la suma de los ángulos interiores del triángulo $\triangle ABC$:
+			$$x + 56^\circ + 56^\circ = 180^\circ \implies x + 112^\circ = 180^\circ \implies x = 180^\circ - 112^\circ = \mathbf{68^\circ}$$
+		}
+		
+		\item \textbf{Estructura de Tijera entre Paralelas con Ángulos Opuestos y Triángulos:} En un mecanismo articulado, dos barras rígidas $\overline{AD}$ y $\overline{BC}$ se cruzan en un pasador central $P$. Los extremos se apoyan en dos rieles horizontales paralelos $L_1 \parallel L_2$:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\draw[<->, thick] (-3, 1.8) -- (3, 1.8) node[right] {$L_1$};
+				\draw[<->, thick] (-3, -1.8) -- (3, -1.8) node[right] {$L_2$};
+				\coordinate (A) at (-1.8, 1.8);
+				\coordinate (B) at (1.5, 1.8);
+				\coordinate (C) at (-1.5, -1.8);
+				\coordinate (D) at (1.8, -1.8);
+				\coordinate (P) at (0, 0);
+				% Barras cruzadas
+				\draw[ultra thick, valblue] (A) -- (D);
+				\draw[ultra thick, valblue] (B) -- (C);
+				\draw[thick, dashed] (A) -- (B);
+				\draw[thick, dashed] (C) -- (D);
+				\fill (P) circle (0.06) node[right=4pt] {$P$};
+				\node[above left] at (A) {$A$};
+				\node[above right] at (B) {$B$};
+				\node[below left] at (C) {$C$};
+				\node[below right] at (D) {$D$};
+				\node at (-1.1, 1.5) {$35^\circ$};
+				\node at (0.9, 1.5) {$62^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item En el triángulo superior $\triangle APB$, calcula el ángulo del vértice $\angle APB$.
+			\item Halla los cuatro ángulos formados alrededor del pasador central $P$.
+			\item Encuentra las medidas de los ángulos $\angle PCD$ y $\angle PDC$ en el triángulo inferior justificando por qué este mecanismo mantiene proporciones geométricas perfectas.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo superior $\triangle APB$:
+			$$\angle APB = 180^\circ - (35^\circ + 62^\circ) = 180^\circ - 97^\circ = \mathbf{83^\circ}$$
+			\textbf{b)} Alrededor del punto central $P$:
+			\begin{itemize}[itemsep=0.05cm]
+				\item $\angle CPD$ es opuesto por el vértice a $\angle APB$, luego $\angle CPD = \mathbf{83^\circ}$.
+				\item $\angle APC$ y $\angle BPD$ forman pares lineales con $\angle APB$: $180^\circ - 83^\circ = \mathbf{97^\circ}$ cada uno.
+			\end{itemize}
+			\textbf{c)} Por paralelismo entre los rieles $L_1 \parallel L_2$:
+			\begin{itemize}[itemsep=0.05cm]
+				\item $\angle PDC$ y $\angle PAB$ son alternos internos: $\angle PDC = \mathbf{35^\circ}$.
+				\item $\angle PCD$ y $\angle PBA$ son alternos internos: $\angle PCD = \mathbf{62^\circ}$.
+			\end{itemize}
+			Comprobación en el triángulo inferior: $35^\circ + 62^\circ + 83^\circ = 180^\circ$.
+		}
+	\end{enumerate}
+	
+	% ===================================================================
+	% BLOQUE VI
+	% ===================================================================
+	\section*{\color{valblue} Bloque VI: Modelación Geométrica y Estructuras en Contexto Real}
+	\small \textit{Aplica las propiedades de ángulos y triángulos en armaduras de puentes, tijeras elevadoras, techos y cometas.}
+	
+	\begin{enumerate}[label=\textbf{\arabic*.}, resume, leftmargin=*, itemsep=0.45cm]
+		\item \textbf{Armadura de Techo Industrial (Estructura Tipo Cercha):} Un plano arquitectónico para el techo de un coliseo deportivo utiliza una cercha triangular simétrica con una viga horizontal de base $\overline{AC}$ y un poste vertical central $\overline{BD}$ perpendicular a la base ($\overline{BD} \perp \overline{AC}$):
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\coordinate (A) at (-4, 0);
+				\coordinate (C) at (4, 0);
+				\coordinate (B) at (0, 2.5);
+				\coordinate (D) at (0, 0);
+				% Cercha principal
+				\draw[ultra thick, valdark] (A) -- (B) -- (C) -- cycle;
+				% Poste central BD
+				\draw[ultra thick, valblue] (B) -- (D);
+				% Tirantes oblicuos
+				\coordinate (M) at (-2, 0);
+				\coordinate (N) at (2, 0);
+				\draw[thick, valblue] (B) -- (M);
+				\draw[thick, valblue] (B) -- (N);
+				% Ángulo recto en D
+				\draw (0, 0.3) -- (-0.3, 0.3) -- (-0.3, 0);
+				\node[below left] at (A) {$A$};
+				\node[above] at (B) {$B$};
+				\node[below right] at (C) {$C$};
+				\node[below] at (D) {$D$};
+				% Ángulo en A dado
+				\node at (-3.1, 0.3) {$28^\circ$};
+				% Simetría en C
+				\node at (3.1, 0.3) {$28^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Determina la medida del ángulo total en la cumbrera del techo $\angle ABC$.
+			\item Sabiendo que el poste central $\overline{BD}$ es altura y bisectriz por simetría, calcula los ángulos $\angle ABD$ y $\\angle CBD$.
+			\item Si el tirante de refuerzo $\overline{BM}$ forma un ángulo de $55^\circ$ con el poste central ($\angle DBM = 55^\circ$), determina la inclinación del tirante respecto al piso ($\angle BMD$).
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo isósceles mayor $\triangle ABC$:
+			$$\angle ABC = 180^\circ - (28^\circ + 28^\circ) = 180^\circ - 56^\circ = \mathbf{124^\circ}$$
+			\textbf{b)} Por ser simétrica la estructura, el poste central es bisectriz del ángulo en la cumbrera:
+			$$\angle ABD = \angle CBD = \frac{124^\circ}{2} = \mathbf{62^\circ}$$
+			(Comprobación en el triángulo rectángulo $\triangle ABD$: $90^\circ - 28^\circ = 62^\circ$).\\[0.1cm]
+			\textbf{c)} En el triángulo rectángulo interior $\triangle BDM$ (recto en $D$):
+			$$\angle BMD = 90^\circ - \angle DBM = 90^\circ - 55^\circ = \mathbf{35^\circ}$$
+		}
+		
+		\item \textbf{Mecanismo de Tijera Elevadora (Scissor Lift):} Una plataforma elevadora industrial para mantenimiento eléctrico funciona mediante barras cruzadas articuladas. La base del suelo es paralela a la plataforma de trabajo superior. Si el ángulo de elevación que forma una de las barras inferiores con el suelo es de $36^\circ$:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				% Plataforma superior y piso
+				\draw[thick, dashed] (-3, 2) -- (3, 2) node[right] {\small Plataforma superior};
+				\draw[thick, dashed] (-3, -1) -- (3, -1) node[right] {\small Suelo};
+				\coordinate (A) at (-2, -1);
+				\coordinate (B) at (2, 2);
+				\coordinate (C) at (2, -1);
+				\coordinate (D) at (-2, 2);
+				\coordinate (O) at (0, 0.5);
+				\draw[ultra thick, valblue] (A) -- (B);
+				\draw[ultra thick, valblue] (C) -- (D);
+				\fill (O) circle (0.06);
+				\node at (-1.2, -0.75) {$36^\circ$};
+				\node at (1.2, -0.75) {$36^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item ¿Qué ángulo forma esa misma barra con la plataforma de trabajo superior? Justifica usando rectas paralelas.
+			\item Calcula la abertura angular interior (ángulo obtuso y ángulo agudo) que se forma en el punto de articulación central de las tijeras.
+			\item Si el operador eleva la plataforma de modo que el ángulo con el suelo aumenta de $36^\circ$ a $54^\circ$, ¿qué le ocurre al ángulo de apertura horizontal de las tijeras? ¿Aumenta o disminuye? Justifica numéricamente.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} Dado que el suelo y la plataforma superior son paralelos, el ángulo que forma la barra con la plataforma superior es \textbf{alterno interno} con el ángulo del suelo, por lo que mide exactamente $\mathbf{36^\circ}$.\\[0.1cm]
+			\textbf{b)} En el triángulo inferior que forman las barras con el suelo: los dos ángulos basales miden $36^\circ$ y $36^\circ$. El ángulo superior en la articulación mide:
+			$$180^\circ - (36^\circ + 36^\circ) = 180^\circ - 72^\circ = \mathbf{108^\circ} \quad \text{(ángulo obtuso)}$$
+			El ángulo agudo lateral en el cruce de las barras es su suplementario:
+			$$180^\circ - 108^\circ = \mathbf{72^\circ}$$\\[0.1cm]
+			\textbf{c)} Si el ángulo con el suelo aumenta a $54^\circ$, el nuevo ángulo vertical de apertura de la tijera pasa a ser:
+			$$180^\circ - (54^\circ + 54^\circ) = 180^\circ - 108^\circ = \mathbf{72^\circ}$$
+			El ángulo horizontal entre las tijeras pasa a ser $180^\circ - 72^\circ = \mathbf{108^\circ}$. La tijera se hace más estrecha horizontalmente al elevarse.
+		}
+		
+		\item \textbf{La Cometa Geométrica (Deltoide Simétrico):} Una cometa tradicional está formada por dos triángulos isósceles unidos por su base común $\overline{BD}$. El triángulo superior $\triangle ABD$ tiene un ángulo en la punta de $40^\circ$, mientras que el triángulo inferior $\triangle CBD$ es más alargado y tiene un ángulo en la cola de $30^\circ$:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\coordinate (A) at (0, 2.5);
+				\coordinate (B) at (-1.8, 0.5);
+				\coordinate (D) at (1.8, 0.5);
+				\coordinate (C) at (0, -3.2);
+				\coordinate (O) at (0, 0.5);
+				\draw[ultra thick, valblue, fill=blue!5] (A) -- (B) -- (C) -- (D) -- cycle;
+				% Varillas
+				\draw[thick, valdark] (A) -- (C);
+				\draw[thick, valdark] (B) -- (D);
+				\fill (O) circle (0.04);
+				\node[above] at (A) {$A \text{ (Punta)}$};
+				\node[left] at (B) {$B$};
+				\node[right] at (D) {$D$};
+				\node[below] at (C) {$C \text{ (Cola)}$};
+				\node at (0, 1.8) {$40^\circ$};
+				\node at (0, -2.4) {$30^\circ$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Determina los ángulos en la base del triángulo superior ($\angle ABD$ y $\angle ADB$).
+			\item Determina los ángulos en la base del triángulo inferior ($\angle CBD$ y $\angle CDB$).
+			\item Calcula la medida de los dos ángulos laterales completos de la cometa: $\angle ABC$ y $\angle ADC$.
+			\item Comprueba que la suma de los cuatro ángulos interiores del cuadrilátero que forma la cometa sea exactamente igual a $360^\circ$.
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo isósceles superior $\triangle ABD$:
+			$$\angle ABD = \angle ADB = \frac{180^\circ - 40^\circ}{2} = \frac{140^\circ}{2} = \mathbf{70^\circ}$$
+			\textbf{b)} En el triángulo isósceles inferior $\triangle CBD$:
+			$$\angle CBD = \angle CDB = \frac{180^\circ - 30^\circ}{2} = \frac{150^\circ}{2} = \mathbf{75^\circ}$$
+			\textbf{c) Ángulos laterales completos:}
+			$$\angle ABC = \angle ABD + \angle CBD = 70^\circ + 75^\circ = \mathbf{145^\circ}$$
+			Por simetría bilateral:
+			$$\angle ADC = \angle ADB + \angle CDB = 70^\circ + 75^\circ = \mathbf{145^\circ}$$
+			\textbf{d) Comprobación del cuadrilátero:}
+			$$\angle A + \angle B + \angle C + \angle D = 40^\circ + 145^\circ + 30^\circ + 145^\circ = \mathbf{360^\circ}$$
+		}
+		
+		\item \textbf{Navegación Náutica: Triangulación de un Barco desde Dos Faros:} Dos faros $F_1$ y $F_2$ están ubicados en una costa recta y distan $6\text{ km}$ entre sí. Ambos observan un barco $B$ en altamar:
+		\begin{center}
+			\begin{tikzpicture}[scale=1.1, >=stealth]
+				\draw[thick] (-3, 0) -- (3, 0) node[right] {\small Línea costera};
+				\coordinate (F1) at (-2.5, 0);
+				\coordinate (F2) at (2.5, 0);
+				\coordinate (B) at (0.5, 3.2);
+				\draw[ultra thick, valblue] (F1) -- (B) -- (F2) -- cycle;
+				\fill (F1) circle (0.06) node[below] {$F_1$};
+				\fill (F2) circle (0.06) node[below] {$F_2$};
+				\fill (B) circle (0.06) node[above] {$B \text{ (Barco)}$};
+				\node at (-1.6, 0.35) {$52^\circ$};
+				\node at (1.6, 0.35) {$68^\circ$};
+				\node at (0.4, 2.4) {$?$};
+			\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item Desde el faro $F_1$, la visual hacia el barco forma un ángulo de $52^\circ$ con la línea costera. Desde el faro $F_2$, forma un ángulo de $68^\circ$. Calcula el ángulo de visión $\angle F_1BF_2$ bajo el cual la tripulación del barco divisa ambos faros.
+			\item Clasifica el triángulo de navegación $\triangle F_1BF_2$ según sus lados y según sus ángulos.
+			\item Si el barco navegara hasta colocarse en una posición donde la distancia $F_1B$ fuera exactamente igual a la distancia $F_1F_2$, ¿qué tipo de triángulo se formaría y qué condición angular se cumpliría?
+		\end{enumerate}
+		\solucion{
+			\textbf{a)} En el triángulo de triangulación $\triangle F_1BF_2$:
+			$$\angle B = 180^\circ - (52^\circ + 68^\circ) = 180^\circ - 120^\circ = \mathbf{60^\circ}$$
+			El barco divisa a ambos faros bajo un ángulo de visión de $60^\circ$.\\[0.1cm]
+			\textbf{b) Doble clasificación:}
+			\begin{itemize}[itemsep=0.05cm]
+				\item Según sus ángulos: Es \textbf{Acutángulo} (los ángulos son $52^\circ$, $68^\circ$ y $60^\circ$, todos agudos).
+				\item Según sus lados: Es \textbf{Escaleno} (los tres ángulos son diferentes, lo que implica tres lados de diferente longitud).
+			\end{itemize}
+			\textbf{c)} Si $F_1B = F_1F_2$, el triángulo $\triangle F_1BF_2$ se convertiría en un \textbf{Triángulo Isósceles} con vértice en $F_1$. Por tanto, los dos ángulos opuestos a esos lados iguales serían congruentes ($\angle F_1F_2B = \angle F_1BF_2$).
+		}
+	\end{enumerate}
+	
+	\vfill
+	\begin{center}
+		\textit{\color{valdark!70} ``El estudio de la geometría entrena el pensamiento riguroso, la observación visual y la certeza matemática.'' -- Liceo V.A.L.}
+	\end{center}
+	
+\end{document}
