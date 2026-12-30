@@ -1,0 +1,366 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- PAQUETES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=1.8cm, bottom=1.9cm, left=1.9cm, right=1.9cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- COLORES INSTITUCIONALES ---
+\definecolor{valblue}{RGB}{0,112,192}
+\definecolor{valdark}{RGB}{30,30,30}
+\definecolor{valgray}{RGB}{245,247,250}
+
+% =================================================================
+% INTERRUPTOR PARA MOSTRAR / OCULTAR RESPUESTAS
+% =================================================================
+\newif\ifmostrarrespuestas
+
+% ---> Para generar la VERSIÓN ESTUDIANTE, descomenta la línea siguiente y comenta la de profesor:
+% \mostrarrespuestasfalse
+
+% ---> Para generar la VERSIÓN PROFESOR, deja activa esta línea:
+\mostrarrespuestastrue
+
+\newcommand{\respuesta}[1]{%
+	\ifmostrarrespuestas
+	\par\vspace{0.15cm}%
+	\begin{tcolorbox}[
+		colback=blue!4!white,
+		colframe=valblue,
+		boxrule=0.6pt,
+		arc=1.5mm,
+		left=2.5mm,
+		right=2.5mm,
+		top=2mm,
+		bottom=2mm,
+		breakable
+		]
+		\footnotesize
+		\textbf{\textcolor{valblue}{Solución Detallada:}}\\[0.1cm]
+		\textcolor{blue!80!black}{#1}
+	\end{tcolorbox}
+	\vspace{0.15cm}%
+	\fi
+}
+% =================================================================
+
+% --- FONDO INSTITUCIONAL (se aplica automáticamente si existe el archivo) ---
+\IfFileExists{../../FondoVAL.pdf}{%
+	\AddToShipoutPictureBG{%
+		\AtPageLowerLeft{%
+			\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{../../FondoVAL.pdf}%
+		}%
+	}%
+}{}
+
+% --- ENCABEZADO Y PIE DE PÁGINA ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \color{gray} LICEO V.A.L. -- DEPARTAMENTO DE CIENCIAS BÁSICAS}
+\fancyhead[R]{\footnotesize \color{gray} FÍSICA 10º -- PREPARACIÓN 10F--06}
+\fancyfoot[C]{\footnotesize \color{gray} Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+	
+	% --- TÍTULO ---
+	\begin{center}
+		{\Large \textbf{\color{valblue} LICEO V.A.L. (Vida, Amor, Luz)}}\\[0.1cm]
+		{\large \textbf{DEPARTAMENTO DE CIENCIAS BÁSICAS}}\\[0.1cm]
+		{\large \textbf{TALLER DE PREPARACIÓN: DINÁMICA DEL MOVIMIENTO CIRCULAR}}\\[0.1cm]
+		{\small \textbf{Física 10º} \quad | \quad \textbf{Basado en TAU 6 (10F--06)} \quad | \quad \ifmostrarrespuestas \textcolor{valblue}{\textbf{(VERSIÓN PROFESOR)}} \else \textbf{(VERSIÓN ESTUDIANTE)} \fi}
+	\end{center}
+	
+	\vspace{0.2cm}
+	\noindent \textbf{Nombre del Estudiante:} \underline{\hspace{8.2cm}} \hfill \textbf{Fecha:} \underline{\hspace{3cm}}
+	\vspace{0.25cm}
+	
+	% --- CAJA DE ECUACIONES DEL TAU 6 ---
+	\begin{tcolorbox}[colback=valgray, colframe=valdark, arc=1mm, boxrule=0.8pt, title=\textbf{Modelos Matemáticos del TAU 6 (10F--06) -- Sistema Internacional (SI)}]
+		\small
+		$$f = \frac{n_{\text{rev}}}{t} \;\; \mathbf{(6.I)} \qquad T = \frac{t}{n_{\text{rev}}} \;\; \mathbf{(6.II)} \qquad f = \frac{1}{T}, \quad T = \frac{1}{f} \;\; \mathbf{(6.III)}$$
+		$$\omega = \frac{\Delta \theta}{\Delta t} = \frac{2\pi}{T} = 2\pi \cdot f \;\; \mathbf{(6.IV)} \qquad v = \omega \cdot r \;\; \mathbf{(6.V)} \qquad s = \theta \cdot r$$
+		$$a_c = \omega^2 \cdot r = \frac{v^2}{r} \;\; \mathbf{(6.VI)} \qquad F_c = m \cdot a_c \;\; \mathbf{(6.VII)}$$
+		\textit{Instrucciones: Resuelve los 10 puntos en tu cuaderno u hojas anexas mostrando conversiones al Sistema Internacional ($\text{m}, \text{kg}, \text{s}, \text{rad}$), Diagramas de Cuerpo Libre cuando se soliciten, despejes y justificaciones.}
+	\end{tcolorbox}
+	
+	\vspace{0.25cm}
+	
+	\begin{enumerate}[leftmargin=*, itemsep=0.45cm]
+		
+		% --- PUNTO 1 ---
+		\item \textbf{(Parámetros básicos del MCU y conversiones)} El tambor cilíndrico de una lavadora industrial tiene un radio de $32\text{ cm}$ y realiza $240\text{ vueltas}$ en $0.5\text{ minutos}$ durante su ciclo de centrifugado. Determina en el Sistema Internacional:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item La frecuencia ($f$) y el periodo ($T$) del tambor.
+			\item La velocidad angular ($\omega$).
+			\item La velocidad tangencial ($v$) de una prenda adherida a la pared interna del tambor.
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Datos y conversiones al SI:}
+			\begin{itemize}[leftmargin=*, itemsep=0.05cm]
+				\item Radio: $r = 32\text{ cm} \times \frac{1\text{ m}}{100\text{ cm}} = 0.32\text{ m}$
+				\item Número de revoluciones: $n_{\text{rev}} = 240\text{ vueltas}$
+				\item Tiempo: $t = 0.5\text{ min} \times \frac{60\text{ s}}{1\text{ min}} = 30\text{ s}$
+			\end{itemize}
+			\textbf{a) Frecuencia ($f$) y Periodo ($T$):}\\
+			Usando la ecuación (6.I):
+			$$f = \frac{n_{\text{rev}}}{t} = \frac{240\text{ vueltas}}{30\text{ s}} = \mathbf{8\text{ Hz}} \text{ (o } \text{s}^{-1}\text{)}$$
+			Usando la relación inversa (6.III) (o la ecuación 6.II: $T = \frac{30}{240}$):
+			$$T = \frac{1}{f} = \frac{1}{8\text{ Hz}} = \mathbf{0.125\text{ s}}$$
+			\textit{Interpretación:} El tambor da $8$ vueltas cada segundo y tarda $0.125\text{ s}$ en completar una vuelta.\\[0.1cm]
+			\textbf{b) Velocidad angular ($\omega$):}\\
+			Usando la ecuación (6.IV):
+			$$\omega = 2\pi \cdot f = 2\pi (8\text{ Hz}) = 16\pi\text{ rad/s} \approx \mathbf{50.27\text{ rad/s}}$$
+			\textbf{c) Velocidad tangencial ($v$):}\\
+			Usando la ecuación (6.V):
+			$$v = \omega \cdot r = (50.265\text{ rad/s})(0.32\text{ m}) \approx \mathbf{16.08\text{ m/s}}$$
+		}
+		
+		% --- PUNTO 2 ---
+		\item \textbf{(Radianes, longitud de arco y RPM)} Una antena de radar meteorológico gira con MCU a razón de $18\text{ RPM}$ y su brazo emisor mide $1.8\text{ m}$ desde el eje de giro hasta su extremo. Calcula:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item ¿Cuántos radianes barre la antena en $4\text{ segundos}$?
+			\item ¿Qué longitud de arco ($\Delta s$) recorre el extremo de la antena en ese mismo tiempo?
+			\item ¿Cuánto tiempo tarda la antena en barrer un ángulo de $3\pi\text{ rad}$?
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Datos y conversión de RPM al SI:}\\
+			$18\text{ RPM}$ significa $18$ revoluciones por cada minuto ($60\text{ s}$).
+			$$f = \frac{18\text{ rev}}{60\text{ s}} = 0.3\text{ Hz}$$
+			Calculamos primero la velocidad angular $\omega$ con (6.IV):
+			$$\omega = 2\pi \cdot f = 2\pi (0.3\text{ Hz}) = 0.6\pi\text{ rad/s} \approx 1.885\text{ rad/s}$$
+			Radio del brazo: $r = 1.8\text{ m}$.\\[0.1cm]
+			\textbf{a) Desplazamiento angular ($\Delta \theta$) en $\Delta t = 4\text{ s}$:}\\
+			Despejando $\Delta \theta$ de la ecuación (6.IV) ($\omega = \frac{\Delta \theta}{\Delta t}$):
+			$$\Delta \theta = \omega \cdot \Delta t = (0.6\pi\text{ rad/s})(4\text{ s}) = 2.4\pi\text{ rad} \approx \mathbf{7.54\text{ rad}}$$
+			\textbf{b) Longitud de arco ($\Delta s$):}\\
+			Usando la relación $s = \theta \cdot r$ (con $\theta$ en radianes):
+			$$\Delta s = \Delta \theta \cdot r = (7.5398\text{ rad})(1.8\text{ m}) \approx \mathbf{13.57\text{ m}}$$
+			\textbf{c) Tiempo para barrer $\Delta \theta = 3\pi\text{ rad}$:}\\
+			Despejando $\Delta t$ de $\omega = \frac{\Delta \theta}{\Delta t}$:
+			$$\Delta t = \frac{\Delta \theta}{\omega} = \frac{3\pi\text{ rad}}{0.6\pi\text{ rad/s}} = \mathbf{5\text{ s}}$$
+		}
+		
+		% --- PUNTO 3 ---
+		\item \textbf{(Aceleración y fuerza centrípeta)} En un parque de diversiones, una silla voladora junto con su pasajero tiene una masa total de $75\text{ kg}$ y describe una trayectoria circular horizontal de $4.5\text{ m}$ de radio, completando una vuelta cada $3\text{ segundos}$. Calcula:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item La aceleración centrípeta ($a_c$) que experimenta el pasajero.
+			\item La fuerza centrípeta neta ($F_c$) necesaria para mantenerlo en la trayectoria circular.
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Datos en el SI:}\\
+			$m = 75\text{ kg}$, $r = 4.5\text{ m}$, Periodo $T = 3\text{ s}$ (tiempo de una vuelta completa).\\[0.1cm]
+			\textbf{2. Velocidad angular ($\omega$):}\\
+			Con la ecuación (6.IV):
+			$$\omega = \frac{2\pi}{T} = \frac{2\pi}{3\text{ s}} \approx 2.0944\text{ rad/s}$$
+			\textbf{a) Aceleración centrípeta ($a_c$):}\\
+			Con la ecuación (6.VI):
+			$$a_c = \omega^2 \cdot r = \left(\frac{2\pi}{3}\right)^2 (4.5\text{ m}) = (4.3865\text{ rad}^2/\text{s}^2)(4.5\text{ m}) \approx \mathbf{19.74\text{ m/s}^2}$$
+			\textit{(Nota: También puede hallarse $v = \frac{2\pi r}{T} \approx 9.425\text{ m/s}$ y luego $a_c = \frac{v^2}{r} \approx 19.74\text{ m/s}^2$).}\\[0.1cm]
+			\textbf{b) Fuerza centrípeta neta ($F_c$):}\\
+			Con la ecuación (6.VII):
+			$$F_c = m \cdot a_c = (75\text{ kg})(19.739\text{ m/s}^2) \approx \mathbf{1480.44\text{ N}}$$
+		}
+		
+		% --- PUNTO 4 ---
+		\item \textbf{(Curva plana y fuerza de rozamiento)} Un ciclista de $70\text{ kg}$ (incluida su bicicleta) entra a una rotonda horizontal plana de $20\text{ m}$ de radio a una rapidez constante de $36\text{ km/h}$.
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item Dibuja el Diagrama de Cuerpo Libre (DCL) del ciclista indicando las fuerzas verticales y la fuerza que actúa como fuerza centrípeta.
+			\item ¿Cuál debe ser el coeficiente de rozamiento estático mínimo ($\mu$) entre las llantas y el pavimento para que no derrape? (Usa $g = 9.8\text{ m/s}^2$).
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Conversión de velocidad al SI:}
+			$$v = 36\frac{\text{km}}{\text{h}} \times \frac{1000\text{ m}}{1\text{ km}} \times \frac{1\text{ h}}{3600\text{ s}} = \frac{36}{3.6}\text{ m/s} = 10\text{ m/s}$$
+			\textbf{a) Diagrama de Cuerpo Libre (vista frontal):}\\
+			En el plano vertical actúan el Peso ($W = m g$) hacia abajo y la Fuerza Normal ($N$) hacia arriba. En el plano horizontal, la única fuerza dirigida hacia el centro de la rotonda es la \textbf{fuerza de rozamiento estática ($f_r$)}, la cual cumple el rol de Fuerza Centrípeta ($F_c$).
+			\begin{center}
+				\begin{tikzpicture}[scale=0.9, >=Latex]
+					% Suelo
+					\draw[thick, valdark] (-2.8,0) -- (2.8,0);
+					\fill[pattern=north east lines, pattern color=gray!40] (-2.8,-0.25) rectangle (2.8,0);
+					% Centro de la curva a la izquierda
+					\draw[dashed, gray] (-2.3,0.9) -- (0,0.9);
+					\node[left, font=\scriptsize, gray] at (-2.3,0.9) {Centro};
+					\fill[gray] (-2.3,0.9) circle (1.5pt);
+					% Cuerpo (ciclista + bici simplificado)
+					\fill[valblue!20, draw=valblue, thick, rounded corners=2pt] (-0.45,0.2) rectangle (0.45,1.6);
+					\fill[valdark] (0,0.9) circle (2.5pt);
+					% Vectores de fuerza
+					\draw[->, very thick, red!75!black] (0,0.9) -- (0,2.4) node[above] {$\vec{N}$ (Normal)};
+					\draw[->, very thick, red!75!black] (0,0.9) -- (0,-0.6) node[below] {$\vec{W} = m\vec{g}$ (Peso)};
+					\draw[->, very thick, valblue] (0,0.9) -- (-1.6,0.9) node[above, midway] {$\vec{f}_r = \vec{F}_c$};
+				\end{tikzpicture}
+			\end{center}
+			\textbf{b) Cálculo del coeficiente de rozamiento mínimo ($\mu$):}\\
+			En el eje vertical hay equilibrio ($\sum F_y = 0$):
+			$$N - W = 0 \implies N = m \cdot g$$
+			En el eje radial, la fuerza de rozamiento estática máxima ($f_r = \mu N$) proporciona la fuerza centrípeta ($F_c = m \frac{v^2}{r}$):
+			$$f_r = F_c \implies \mu \cdot N = m \frac{v^2}{r} \implies \mu \cdot m \cdot g = m \frac{v^2}{r}$$
+			Cancelamos la masa $m$ en ambos lados y despejamos $\mu$:
+			$$\mu = \frac{v^2}{g \cdot r} = \frac{(10\text{ m/s})^2}{(9.8\text{ m/s}^2)(20\text{ m})} = \frac{100}{196} \approx \mathbf{0.51}$$
+		}
+		
+		% --- PUNTO 5 ---
+		\item \textbf{(Fuerza centrípeta límite en rotación)} En un laboratorio clínico, una centrífuga hace girar muestras de sangre de $15\text{ g}$ cada una, ubicadas a $12\text{ cm}$ del eje de rotación, con una rapidez tangencial de $24\text{ m/s}$.
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item ¿Qué fuerza centrípeta soportan las paredes del tubo de ensayo sobre la muestra?
+			\item Si el soporte del tubo solo resiste una fuerza máxima de $90\text{ N}$ manteniendo el mismo radio de giro, ¿cuál es la velocidad lineal máxima a la que puede operar sin romperse?
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Datos y conversiones al SI:}
+			\begin{itemize}[leftmargin=*, itemsep=0.05cm]
+				\item Masa: $m = 15\text{ g} \times \frac{1\text{ kg}}{1000\text{ g}} = 0.015\text{ kg}$
+				\item Radio: $r = 12\text{ cm} \times \frac{1\text{ m}}{100\text{ cm}} = 0.12\text{ m}$
+				\item Rapidez tangencial: $v = 24\text{ m/s}$
+			\end{itemize}
+			\textbf{a) Fuerza centrípeta ($F_c$):}\\
+			Combinando (6.VI) y (6.VII):
+			$$F_c = m \cdot a_c = m \frac{v^2}{r} = (0.015\text{ kg}) \cdot \frac{(24\text{ m/s})^2}{0.12\text{ m}} = 0.015 \cdot \frac{576}{0.12} = 0.015 \cdot 4800 = \mathbf{72\text{ N}}$$
+			\textbf{b) Velocidad lineal máxima ($v_{\text{máx}}$) para $F_{\text{máx}} = 90\text{ N}$:}\\
+			Partimos de $F_{\text{máx}} = m \frac{v_{\text{máx}}^2}{r}$ y despejamos $v_{\text{máx}}$:
+			$$v_{\text{máx}}^2 = \frac{F_{\text{máx}} \cdot r}{m} \implies v_{\text{máx}} = \sqrt{\frac{F_{\text{máx}} \cdot r}{m}}$$
+			Sustituimos los valores:
+			$$v_{\text{máx}} = \sqrt{\frac{(90\text{ N})(0.12\text{ m})}{0.015\text{ kg}}} = \sqrt{\frac{10.8}{0.015}} = \sqrt{720} \approx \mathbf{26.83\text{ m/s}}$$
+		}
+		
+		% --- PUNTO 6 ---
+		\item \textbf{(Cálculo inverso de frecuencia desde $a_c$)} Se diseña un simulador de gravedad artificial en una estación espacial con forma de anillo de $40\text{ m}$ de diámetro. Si se desea que la aceleración centrípeta en el borde sea igual a la gravedad terrestre ($a_c = 9.8\text{ m/s}^2$), calcula:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item La velocidad tangencial que debe tener el borde del anillo.
+			\item La frecuencia de rotación expresada en $\text{Hz}$ y en $\text{RPM}$.
+		\end{enumerate}
+		\respuesta{
+			\textbf{1. Datos en el SI:}\\
+			¡Atención al diámetro! $D = 40\text{ m} \implies r = \frac{D}{2} = \frac{40\text{ m}}{2} = 20\text{ m}$.\\
+			Aceleración centrípeta deseada: $a_c = 9.8\text{ m/s}^2$.\\[0.1cm]
+			\textbf{a) Velocidad tangencial ($v$):}\\
+			Despejando $v$ de la ecuación (6.VI) ($a_c = \frac{v^2}{r}$):
+			$$v = \sqrt{a_c \cdot r} = \sqrt{(9.8\text{ m/s}^2)(20\text{ m})} = \sqrt{196} = \mathbf{14\text{ m/s}}$$
+			\textbf{b) Frecuencia de rotación en $\text{Hz}$ y $\text{RPM}$:}\\
+			Primero hallamos la velocidad angular $\omega$ con (6.V):
+			$$\omega = \frac{v}{r} = \frac{14\text{ m/s}}{20\text{ m}} = 0.7\text{ rad/s}$$
+			Despejamos $f$ de $\omega = 2\pi f$ (6.IV):
+			$$f = \frac{\omega}{2\pi} = \frac{0.7}{2\pi} \approx \mathbf{0.1114\text{ Hz}}$$
+			Para pasar de $\text{Hz}$ ($\text{rev/s}$) a $\text{RPM}$ ($\text{rev/min}$), multiplicamos por $60$:
+			$$f_{\text{RPM}} = 0.1114\text{ rev/s} \times 60\text{ s/min} \approx \mathbf{6.68\text{ RPM}}$$
+		}
+		
+		% --- PUNTO 7 ---
+		\item \textbf{(Sistema de ruedas unidas por correa)} Dos poleas están conectadas mediante una correa de transmisión que no desliza. La polea motriz $A$ tiene un radio $r_A = 10\text{ cm}$ y gira a $12\text{ rad/s}$, mientras que la polea conducida $B$ tiene un radio $r_B = 30\text{ cm}$.
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item ¿Cuál es la velocidad tangencial de la correa?
+			\item Sabiendo que ambas poleas comparten la misma velocidad lineal en su borde, ¿cuál es la velocidad angular ($\omega_B$) y el periodo ($T_B$) de la polea $B$?
+		\end{enumerate}
+		\respuesta{
+			\begin{center}
+				\begin{tikzpicture}[scale=0.85, >=Latex]
+					% Polea A (pequeña)
+					\draw[thick, fill=valgray] (0,0) circle (0.5cm);
+					\fill[valdark] (0,0) circle (1.5pt);
+					\node at (0,-0.85) {\scriptsize $A$ ($r_A=0.10\text{ m}$)};
+					\draw[->, valblue, thick] (0,0) -- (0.35,0.35) node[midway, above left, font=\tiny] {$r_A$};
+					% Polea B (grande)
+					\draw[thick, fill=valgray] (4.5,0) circle (1.5cm);
+					\fill[valdark] (4.5,0) circle (1.5pt);
+					\node at (4.5,-1.85) {\scriptsize $B$ ($r_B=0.30\text{ m}$)};
+					\draw[->, valblue, thick] (4.5,0) -- (5.56,1.06) node[midway, below right, font=\tiny] {$r_B$};
+					% Correa tangente
+					\draw[very thick, valdark] (-0.11,0.49) -- (4.17,1.46);
+					\draw[very thick, valdark] (-0.11,-0.49) -- (4.17,-1.46);
+					\draw[->, red!75!black, thick] (1.6,1.02) -- (2.7,1.27) node[above, midway, font=\scriptsize] {$v_{\text{correa}} = v_A = v_B$};
+				\end{tikzpicture}
+			\end{center}
+			\textbf{1. Datos en el SI:} $r_A = 10\text{ cm} = 0.10\text{ m}$, $\omega_A = 12\text{ rad/s}$, $r_B = 30\text{ cm} = 0.30\text{ m}$.\\[0.1cm]
+			\textbf{a) Velocidad tangencial de la correa ($v_A$):}\\
+			Como la correa no desliza, su rapidez lineal es igual a la velocidad tangencial del borde de la polea $A$:
+			$$v_{\text{correa}} = v_A = \omega_A \cdot r_A = (12\text{ rad/s})(0.10\text{ m}) = \mathbf{1.2\text{ m/s}}$$
+			\textbf{b) Velocidad angular ($\omega_B$) y periodo ($T_B$) de la polea $B$:}\\
+			Como $v_B = v_A = 1.2\text{ m/s}$, despejamos $\omega_B$ de $v_B = \omega_B \cdot r_B$:
+			$$\omega_B = \frac{v_B}{r_B} = \frac{1.2\text{ m/s}}{0.30\text{ m}} = \mathbf{4\text{ rad/s}}$$
+			\textit{(Observa que como el radio de B es el triple del de A, su velocidad angular es la tercera parte).}\\
+			Ahora hallamos el periodo $T_B$ despejándolo de $\omega_B = \frac{2\pi}{T_B}$:
+			$$T_B = \frac{2\pi}{\omega_B} = \frac{2\pi}{4\text{ rad/s}} = \frac{\pi}{2}\text{ s} \approx \mathbf{1.57\text{ s}}$$
+		}
+		
+		% --- PUNTO 8 ---
+		\item \textbf{(Análisis proporcional de variables)} Un cuerpo de masa $m$ gira en MCU sobre una circunferencia de radio $r$. Explica matemáticamente qué ocurre con la \textbf{aceleración centrípeta ($a_c$)} y con la \textbf{fuerza centrípeta ($F_c$)} en cada caso:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item Se duplica la velocidad tangencial ($v$) manteniendo constante el radio ($r$).
+			\item Se triplica la frecuencia ($f$) manteniendo constante el radio ($r$).
+			\item Se reduce el radio ($r$) a la mitad manteniendo constante la velocidad angular ($\omega$).
+		\end{enumerate}
+		\respuesta{
+			Como $F_c = m \cdot a_c$ y la masa $m$ es constante, $F_c$ cambia exactamente en la misma proporción que $a_c$.\\[0.1cm]
+			\textbf{a) Si $v' = 2v$ y $r$ constante:}\\
+			Usamos $a_c = \frac{v^2}{r}$:
+			$$a_c' = \frac{(v')^2}{r} = \frac{(2v)^2}{r} = \frac{4v^2}{r} = 4\left(\frac{v^2}{r}\right) = 4\,a_c$$
+			Por tanto, tanto $a_c$ como $F_c$ \textbf{se cuadruplican} (aumentan $4$ veces).\\[0.1cm]
+			\textbf{b) Si $f' = 3f$ y $r$ constante:}\\
+			Sabemos que $\omega = 2\pi f$, luego $a_c = \omega^2 r = (2\pi f)^2 r = 4\pi^2 f^2 r$. Al triplicar $f$:
+			$$a_c' = 4\pi^2 (3f)^2 r = 9 \cdot (4\pi^2 f^2 r) = 9\,a_c$$
+			Por tanto, $a_c$ y $F_c$ \textbf{aumentan $9$ veces}.\\[0.1cm]
+			\textbf{c) Si $r' = \frac{r}{2}$ y $\omega$ constante:}\\
+			Usamos $a_c = \omega^2 r$:
+			$$a_c' = \omega^2 \left(\frac{r}{2}\right) = \frac{1}{2}(\omega^2 r) = \frac{a_c}{2}$$
+			Por tanto, $a_c$ y $F_c$ \textbf{se reducen a la mitad}.
+		}
+		
+		% --- PUNTO 9 ---
+		\item \textbf{(Conceptualización y comparación física)} Explica con tus propias palabras la diferencia física entre:
+		\begin{enumerate}[label=\alph*), itemsep=0.12cm]
+			\item \textbf{Velocidad angular ($\omega$)} y \textbf{velocidad tangencial ($v$)} (indica si dos puntos a distinta distancia del centro en un mismo disco tienen igual o diferente $\omega$ y $v$).
+			\item \textbf{Fuerza centrípeta} y \textbf{fuerza centrífuga} (indica hacia dónde apunta la fuerza neta real en un MCU).
+		\end{enumerate}
+		\respuesta{
+			\textbf{a) Velocidad angular ($\omega$) vs. Velocidad tangencial ($v$):}\\
+			La \textbf{velocidad angular ($\omega$)} indica qué tan rápido gira un cuerpo midiendo el ángulo barrido por unidad de tiempo ($\text{rad/s}$). La \textbf{velocidad tangencial ($v = \omega \cdot r$)} mide la distancia lineal recorrida sobre la circunferencia por unidad de tiempo ($\text{m/s}$). En un mismo disco rígido, dos puntos a distinta distancia del centro barren el mismo ángulo en el mismo tiempo, por lo que tienen \textbf{igual velocidad angular ($\omega$)}; sin embargo, el punto más alejado del centro recorre una circunferencia más larga en ese mismo tiempo, por lo que tiene \textbf{mayor velocidad tangencial ($v$)}.\\[0.1cm]
+			\textbf{b) Fuerza centrípeta vs. Fuerza centrífuga:}\\
+			La \textbf{fuerza centrípeta ($F_c$)} es una fuerza real y neta que apunta siempre \textbf{hacia el centro} de la trayectoria circular; es la responsable de cambiar continuamente la dirección del vector velocidad para mantener al objeto en órbita. La llamada \textbf{fuerza centrífuga} no es una fuerza real ejercida por otro cuerpo, sino una sensación aparente de ``empuje hacia afuera'' percibida desde un sistema de referencia no inercial (en rotación), causada en realidad por la \textbf{inercia} del cuerpo que tiende a seguir en línea recta tangencial.
+		}
+		
+		% --- PUNTO 10 ---
+		\item \textbf{(Análisis crítico: Falso o Verdadero)} Responde Falso (\textbf{F}) o Verdadero (\textbf{V}) y justifica cada afirmación:
+		\begin{enumerate}[label=\alph*), itemsep=0.15cm]
+			\item En un MCU, como la rapidez del objeto es constante, su aceleración es igual a cero. \underline{\hspace{0.9cm}}
+			\item Si un cuerpo gira en un círculo horizontal atado a una cuerda y esta se rompe repentinamente, el cuerpo sale disparado en dirección radial hacia afuera. \underline{\hspace{0.9cm}}
+			\item En una curva plana, la fuerza centrípeta que permite al vehículo girar es proporcionada por la fricción entre las llantas y el suelo. \underline{\hspace{0.9cm}}
+			\item Dos partículas ubicadas a diferente distancia del centro de un mismo carrusel tardan el mismo tiempo en dar una vuelta completa. \underline{\hspace{0.9cm}}
+		\end{enumerate}
+		\respuesta{
+			\textbf{a) FALSO (F).} La velocidad es un vector (tiene magnitud y dirección). Aunque su magnitud (rapidez) sea constante, su dirección cambia en cada instante; todo cambio en el vector velocidad implica una aceleración, llamada \textbf{aceleración centrípeta ($a_c \neq 0$)}, dirigida hacia el centro.\\[0.1cm]
+			\textbf{b) FALSO (F).} Por la Primera Ley de Newton (inercia), al romperse la cuerda desaparece la fuerza centrípeta (tensión), y el cuerpo continúa moviéndose en línea recta con la velocidad que tenía en ese instante, es decir, en dirección \textbf{tangencial} (perpendicular al radio), nunca radialmente hacia afuera.
+			\begin{center}
+				\begin{tikzpicture}[scale=0.65, >=Latex]
+					\draw[dashed, gray] (0,0) circle (1.4cm);
+					\fill[valdark] (0,0) circle (2pt) node[below left, font=\tiny] {Centro};
+					\draw[thick, valdark] (0,0) -- (1.4,0);
+					\fill[valblue] (1.4,0) circle (3.5pt);
+					\draw[->, very thick, valblue] (1.4,0) -- (1.4,1.5) node[above, font=\scriptsize] {Trayectoria tangencial (real)};
+					\draw[->, dashed, red!70!black] (1.4,0) -- (2.6,0) node[right, font=\scriptsize] {Radial (NO ocurre)};
+				\end{tikzpicture}
+			\end{center}
+			\textbf{c) VERDADERO (V).} En una carretera horizontal sin peralte, la Normal y el Peso se equilibran verticalmente; la única fuerza horizontal capaz de apuntar hacia el centro de la curva para desviar el vehículo es el rozamiento estático lateral entre las llantas y el pavimento.\\[0.1cm]
+			\textbf{d) VERDADERO (V).} El tiempo en dar una vuelta completa es el \textbf{periodo ($T$)}, y todas las partículas de un cuerpo rígido que gira solidariamente alrededor de un mismo eje comparten el mismo periodo ($T$) y la misma frecuencia ($f$).
+		}
+		
+	\end{enumerate}
+	
+	\vfill
+	\begin{center}
+		\footnotesize \textit{\color{valdark!70} ``Hacia un Aprendizaje Significativo y Autónomo'' -- Liceo V.A.L.}
+	\end{center}
+	
+\end{document}

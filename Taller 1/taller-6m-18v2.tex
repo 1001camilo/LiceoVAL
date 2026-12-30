@@ -1,0 +1,133 @@
+\documentclass[11pt, letterpaper]{article}
+
+% --- PAQUETES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-noshorthands]{babel}
+\usepackage[top=2.2cm, bottom=2.0cm, left=2.2cm, right=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{helvet}
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{eso-pic}
+
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- COLORES INSTITUCIONALES ---
+\definecolor{valblue}{RGB}{0, 74, 153}
+\definecolor{valdark}{RGB}{30, 30, 30}
+\definecolor{valgray}{RGB}{242, 245, 250}
+
+% --- FONDO INSTITUCIONAL ---
+\IfFileExists{../../FondoVAL.pdf}{%
+	\AddToShipoutPictureBG{%
+		\AtPageLowerLeft{%
+			\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{../../FondoVAL.pdf}%
+		}%
+	}%
+}{}
+
+\pagestyle{empty}
+
+\begin{document}
+	
+	% --- ENCABEZADO ---
+	\begin{center}
+		{\Large \textbf{\textcolor{valblue}{TALLER DE REPASO}}}\\[4pt]
+		{\large \textbf{Matemáticas 6\textdegree{} -- Unidad 18 (Código: 06M-18)}}
+	\end{center}
+	
+	\vspace{0.3cm}
+	\noindent \textbf{Nombre:} \underline{\hspace{8.5cm}} \hfill \textbf{Fecha:} \underline{\hspace{3.2cm}}
+	\vspace{0.35cm}
+	
+	\noindent \textit{\textbf{Instrucciones:} Resuelve de forma ordenada los siguientes 10 ejercicios en tu cuaderno, mostrando todos los procedimientos matemáticos, tablas y justificaciones. Todas las fracciones en probabilidad deben expresarse simplificadas a su mínima expresión.}
+	
+	\vspace{0.4cm}
+	
+	% --- PUNTO 1 ---
+	\noindent \textbf{1. Las temperaturas mínimas registradas durante 6 días en una estación meteorológica (en \textdegree C) fueron: $23,1 \ ; \ 22,7 \ ; \ 23,5 \ ; \ 22,7 \ ; \ 34,2 \ ; \ 22,7$. Ordena los datos de menor a mayor y calcula la media aritmética, la mediana, la moda y el rango. (10\%)}
+	
+	\vspace{0.45cm}
+	
+	% --- PUNTO 2 ---
+	\noindent \textbf{2. Los tiempos (en segundos) obtenidos por dos nadadores en 5 pruebas de velocidad fueron: \\
+		Nadador A: $28 \ ; \ 30 \ ; \ 29 \ ; \ 28 \ ; \ 30$ \qquad\qquad Nadador B: $24 \ ; \ 35 \ ; \ 29 \ ; \ 22 \ ; \ 35$ \\
+		Calcula la media, la mediana, la moda y el rango de cada nadador. Luego, responde justificando matemáticamente: ¿cuál de los dos deportistas tiene un rendimiento más constante y por qué? (10\%)}
+	
+	\vspace{0.45cm}
+	
+	% --- PUNTO 3 ---
+	\noindent \textbf{3. Se pidió a un grupo de estudiantes que calificara el servicio de la cafetería escolar en una escala de 1 (pobre) a 5 (excelente). Los resultados se registraron en la siguiente tabla de conteo:}
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.4}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\rowcolor{valgray}
+			\textbf{Calificación} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+			\hline
+			\textbf{Conteo} & $\vert\vert$ & $\vert\vert\vert$ & $\vert\vert\vert\vert$ & $\vert\vert\vert\vert\vert\vert$ & $\vert\vert\vert\vert\vert$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	\noindent \textbf{A partir de la tabla, determina: a) ¿Cuántos estudiantes respondieron la encuesta en total? b) ¿Cuál es la moda de las calificaciones? c) ¿Cuál es la mediana? d) ¿Cuál es la calificación promedio (media aritmética) del servicio? (10\%)}
+	
+	\vspace{0.45cm}
+	
+	% --- PUNTO 4 ---
+	\noindent \textbf{4. En la asignatura de Ciencias Naturales, la calificación definitiva se calcula mediante media ponderada con los siguientes pesos porcentuales: Talleres $25\%$, Quices $25\%$, Proyecto de aula $20\%$ y Examen Final $30\%$. Si un estudiante obtuvo $8,4$ en talleres, $7,2$ en quices, $9,0$ en el proyecto y $6,5$ en el examen final, calcula paso a paso su calificación definitiva. (10\%)}
+	
+	\vspace{0.45cm}
+	
+	% --- PUNTO 5 ---
+	\noindent \textbf{5. En un concurso juvenil se reparten 7 premios en efectivo con los siguientes valores: $\$50.000$, $\$50.000$, $\$80.000$, $\$50.000$, $\$100.000$, $\$70.000$ y un gran premio mayor de $\$2.400.000$. Calcula el premio promedio (media) y el premio mediano. Posteriormente, explica con argumentos estadísticos cuál de las dos medidas representa mejor el premio típico que gana un participante. (10\%)}
+	
+	\newpage
+	
+	% --- PUNTO 6 ---
+	\noindent \textbf{6. Considera el experimento aleatorio de lanzar al mismo tiempo una moneda normal (Cara = C, Sello = S) y un dado común de 6 caras (1, 2, 3, 4, 5, 6). \\
+		a) Escribe entre llaves $\{ \ \}$ el espacio muestral completo con todos los resultados posibles. \\
+		b) Escribe entre llaves $\{ \ \}$ los resultados que conforman el evento $E$: \textit{``obtener sello y un número primo''}. \\
+		c) Calcula la probabilidad del evento $E$ en forma de fracción simplificada. (10\%)}
+	
+	\vspace{0.55cm}
+	
+	% --- PUNTO 7 ---
+	\noindent \textbf{7. Se colocan 30 balotas numeradas del 1 al 30 dentro de una urna oscura y se revuelven. Si se extrae una balota al azar, calcula la probabilidad de cada evento como fracción simplificada y como porcentaje: \\
+		a) El número extraído es menor que 10. \\
+		b) El número extraído es un número primo. \\
+		c) El número extraído es múltiplo de 5 o es mayor que 26. (10\%)}
+	
+	\vspace{0.55cm}
+	
+	% --- PUNTO 8 ---
+	\noindent \textbf{8. Una caja contiene 40 fichas rojas, 20 fichas azules y 30 fichas negras. Si se saca una ficha al azar sin mirar, determina en fracción simplificada a su mínima expresión: \\
+		a) La probabilidad de que la ficha escogida \textbf{no} sea roja. \\
+		b) La probabilidad de que la ficha escogida \textbf{no} sea roja ni negra. \\
+		c) La probabilidad de que la ficha escogida sea roja o azul. (10\%)}
+	
+	\vspace{0.55cm}
+	
+	% --- PUNTO 9 ---
+	\noindent \textbf{9. Al lanzar dos dados comunes de 6 caras existen 36 resultados posibles para la pareja de números obtenida. Calcula la probabilidad (en fracción simplificada) de los siguientes eventos al sumar los puntos de ambos dados: \\
+		a) Obtener una suma igual a 7. \\
+		b) Obtener una suma igual a 10. \\
+		c) Obtener una suma mayor que 10. \\
+		d) Obtener una suma igual a 13 (indica también qué tipo de evento es). (10\%)}
+	
+	\vspace{0.55cm}
+	
+	% --- PUNTO 10 ---
+	\noindent \textbf{10. En un mazo estándar de 52 cartas de baraja (dividido en 4 palos de 13 cartas: corazones y diamantes rojos; picas y tréboles negros; con 3 cartas de figuras o caras —J, Q, K— en cada palo), se extrae una carta al azar. Calcula en fracción simplificada la probabilidad de: \\
+		a) Sacar una carta negra. \\
+		b) Sacar una carta de diamante. \\
+		c) Sacar una carta de cara o figura (J, Q o K). \\
+		d) Sacar un as o un rey. (10\%)}
+	
+\end{document}
